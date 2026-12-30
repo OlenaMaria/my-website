@@ -157,13 +157,13 @@ section a {
 /* Group the skill choices without a default fieldset border */
 .skills-fieldset {
   min-width: 0;
-  margin: 24px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   border: 0;
 }
 
 .skills-fieldset legend {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   font-weight: 700;
 }
 
@@ -171,12 +171,12 @@ section a {
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
 }
 
 /* Individual skill cards */
 .skill-card {
-  padding: 20px;
+  padding: 8px 14px;
   background: #fffdfе;
   border: 1px solid #e1d0db;
   border-radius: 12px;
@@ -187,7 +187,7 @@ section a {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 36px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -201,11 +201,11 @@ section a {
 
 /* Expandable evidence */
 .skill-card details {
-  margin-top: 12px;
+  margin-top: 2px;
 }
 
 .skill-card summary {
-  padding: 10px 0;
+  padding: 4px 0;
   color: #7c3e65;
   cursor: pointer;
 }
@@ -241,7 +241,7 @@ section a {
 
 /* Selection instructions */
 #skill-count {
-  margin-top: 20px;
+  margin-top: 12px;
   color: #6b5d6d;
 }
 
@@ -256,7 +256,7 @@ section a {
 /* Main builder button */
 .builder-button {
   min-height: 44px;
-  padding: 12px 20px;
+  padding: 8px 16px;
   border: 1px solid #7c3e65;
   border-radius: 8px;
   background: #7c3e65;

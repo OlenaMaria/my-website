@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Telomere-to-Telomere Assembly of a Human Cancer Genome | Olena-Maria Balta</title>
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+  >
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <main class="research-page">
+
+    <!-- Navigation back to the research portfolio -->
+
+    <nav class="blog-back" aria-label="Back navigation">
+      <a href="../index.html#projects">
+        ← Back to Research Portfolio
+      </a>
+    </nav>
+
+    <!-- Project heading -->
+
+    <header class="research-header">
+
+      <h1 class="research-title">
+        Telomere-to-Telomere Assembly of a Human Cancer Genome
+      </h1>
+
+      <p class="research-subtitle">
+        Cancer Genomics · Oxford Nanopore Technologies · Genome Assembly
+      </p>
+
+    </header>
+
+    <!-- Project content -->
+
+    <article class="research-content">
+
+            <!-- Research objective -->
+      <h4>Project Overview</h4>
+
+      <p>
+        During my internship within the Genomic Applications
+        Proof of Concept team at Oxford Nanopore Technologies,
+        I investigated the feasibility of generating a
+        telomere-to-telomere (T2T) genome assembly of a
+        complex, non-diploid human cancer cell line using
+        ultra long-read sequencing.
+      </p>
+
+      <p>
+        Unlike conventional diploid genomes, cancer genomes
+        frequently exhibit extensive structural rearrangements,
+        chromosomal instability and substantial variation in
+        chromosome copy number. These characteristics introduce
+        additional computational challenges when reconstructing
+        complete chromosome sequences and resolving repetitive
+        genomic regions.
+      </p>
+
+      <p>
+        The objective of this project was to assess the
+        capabilities of Oxford Nanopore's ultra-long sequencing
+        technology and Pore-C data in resolving this genomic
+        complexity, benchmark alternative genome assembly
+        approaches and evaluate the structural integrity,
+        completeness and accuracy of the resulting assemblies.
+      </p>
+
+      <!-- My contribution -->
+      <h4>Statement of Contribution</h4>
+
+      <p>
+        I was responsible for the end-to-end execution of
+        this project, from establishing and maintaining
+        mammalian cell cultures to generating the sequencing
+        datasets, developing the computational analysis
+        strategy and producing the final genome assembly.
+      </p>
+
+      <p>
+        I personally carried out each stage of the experimental
+        and computational workflow, taking ownership of the
+        technical troubleshooting, methodological decisions
+        and interpretation of results throughout the project.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Cell culture and sample preparation:</strong>
+          Maintenance of mammalian cell cultures, microscopic
+          assessment of cell morphology and viability,
+          and DNA extraction.
+        </li>
+
+        <li>
+          <strong>Sequencing and data generation:</strong>
+          Library preparation, sequencing and generation
+          of ultra-long Oxford Nanopore and Pore-C datasets.
+        </li>
+
+        <li>
+          <strong>Sequencing data processing:</strong>
+          Re-basecalling using a higher-accuracy model,
+          read correction and assessment of sequencing
+          quality and read length distributions.
+        </li>
+
+        <li>
+          <strong>Genome assembly and benchmarking:</strong>
+          Development and implementation of the computational
+          assembly strategy, including comparative evaluation
+          of hifiasm, Verkko and minimap2 with miniasm.
+        </li>
+
+        <li>
+          <strong>Genome characterisation:</strong>
+          Assessment of sequencing coverage, chromosome
+          copy number variation, assembly fragmentation,
+          duplication, contiguity and completeness using
+          mosdepth, Spectre, bcftools, Bandage and dot plots.
+        </li>
+
+        <li>
+          <strong>Scientific communication:</strong>
+          Presentation of findings to the wider scientific
+          team and delivery of a genome assembly workshop.
+        </li>
+      </ul>
+
+      <p>
+        I am particularly grateful to colleagues across
+        Oxford Nanopore Technologies for their generosity
+        in sharing their expertise, providing technical
+        advice and discussing the challenges I encountered
+        throughout the project. Working alongside scientists
+        from different specialist backgrounds was one of
+        the most rewarding aspects of this experience.
+      </p>
+
+      <p>
+        <strong><em>Note:</em></strong>
+        <em>
+          This project was conducted at Oxford Nanopore
+          Technologies. Specific sample identities,
+          proprietary methodologies and confidential
+          experimental results have been omitted.
+        </em>
+      </p>
+
+
+      <!-- Experimental and computational workflow -->
+
+      <h4>Experimental Design</h4>
+
+      <p>
+        I generated two complementary sequencing datasets
+        from the same human cancer cell line to investigate
+        the feasibility of resolving a complex, non-diploid
+        genome using Oxford Nanopore sequencing technologies.
+      </p>
+
+      <p>
+        Following mammalian cell culture, I pursued two
+        experimental approaches:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Ultra-long DNA sequencing:</strong>
+          Generation of ultra-long sequencing reads to
+          resolve repetitive genomic regions and support
+          highly contiguous de novo genome assembly.
+        </li>
+
+        <li>
+          <strong>Pore-C sequencing:</strong>
+          Generation of chromatin contact data to provide
+          complementary long-range information about genome
+          organisation and support chromosome-scale assembly.
+        </li>
+      </ul>
+
+      <p>
+        I subsequently benchmarked three computational
+        assembly approaches to determine their suitability
+        for resolving the genomic complexity of the cell
+        line of interest.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/t2t-workflow.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/t2t-workflow.png"
+            alt="Experimental and computational workflow
+                from mammalian cell culture through ultra-long
+                and Pore-C sequencing to genome assembly
+                and benchmarking"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 1 | Experimental design and genome
+          assembly workflow.</strong>
+          Overview of the experimental and computational
+          workflow, from mammalian cell culture and sequencing
+          data generation to comparative genome assembly
+          using minimap2 with miniasm, Verkko and hifiasm.
+          Assemblies were evaluated for contiguity,
+          completeness, coverage and duplication.
+          <br>
+          <em>
+            Simplified representation of the experimental
+            workflow. Confidential experimental details
+            have been omitted.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h4>Cell Culture and Microscopy</h4>
+
+      <p>
+        One of the first experimental challenges I encountered
+        was establishing and maintaining a particularly
+        demanding adherent human cancer cell line. The cells
+        exhibited slow growth, considerable variability in
+        culture behaviour and sensitivity to handling, making
+        it difficult to maintain consistent viability.
+      </p>
+
+      <p>
+        Despite transferring equivalent quantities of cells,
+        I observed substantial variation in cell density
+        between samples and across different days, as
+        confirmed through cell counting and microscopic
+        examination.
+      </p>
+
+      <p>
+        I regularly monitored cell morphology, density and
+        overall culture condition using microscopy, documenting
+        culture progression throughout the experimental period.
+        This required continuous assessment, experimental
+        troubleshooting and careful management of the
+        available biological material.
+      </p>
+
+      <p>
+        After approximately three weeks of cell culture,
+        I successfully generated sufficient biological
+        material for the subsequent ultra-long DNA sequencing
+        and Pore-C experiments.
+      </p>
+
+      <figure class="project-figure microscopy-figure">
+        <a href="../images/t2t-microscopy.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/t2t-microscopy.png"
+            alt="Twelve microscopy images of an adherent human
+                cancer cell line showing variability in cell
+                density across samples and experimental days"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 1 | Microscopic monitoring of
+          mammalian cell cultures.</strong>
+          Twelve microscopy images acquired between
+          27 October and 19 November 2025, illustrating
+          variability in cell density throughout the culture
+          period. Multiple images acquired on the same day
+          demonstrate variation between samples.
+          <br>
+          <em>
+            <strong>Image credit:</strong> Olena-Maria Balta,
+            Oxford Nanopore Technologies internship, 2025.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <!-- Assembly benchmarking -->
+      <h4>Computational Assembly Workflow</h4>
+
+      <p>
+        I developed and implemented a computational workflow
+        to process, integrate and analyse the sequencing
+        datasets generated across multiple sequencing runs.
+        The workflow encompassed raw data processing, quality
+        control, read correction, genome assembly, polishing
+        and comparative assembly evaluation.
+      </p>
+
+      <p>
+        Following data transfer, I independently processed
+        and merged the sequencing datasets, performed quality
+        assessments and re-basecalled the sequencing reads
+        using a higher-accuracy basecalling model.
+      </p>
+
+      <p>
+        I subsequently implemented three complementary
+        genome assembly approaches to investigate their
+        performance on a structurally complex, non-diploid
+        cancer genome.
+      </p>
+
+      <ul>
+        <li>
+          <strong>minimap2 and miniasm:</strong>
+          Overlap-based genome assembly, followed by
+          polishing and quality assessment.
+        </li>
+
+        <li>
+          <strong>hifiasm:</strong>
+          Genome assembly using corrected long reads,
+          followed by polishing and quality assessment.
+        </li>
+
+        <li>
+          <strong>Verkko:</strong>
+          Integration of corrected long reads and Pore-C
+          data to support chromosome-scale genome assembly,
+          followed by polishing and quality assessment.
+        </li>
+      </ul>
+
+      <figure class="project-figure assembly-figure">
+        <a href="../images/t2t-assembly-workflow.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/t2t-assembly-workflow.png"
+            alt="Computational genome assembly workflow
+                illustrating data preprocessing, quality
+                control, re-basecalling, read correction
+                and three alternative assembly strategies"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 3 | Computational genome assembly
+          workflow.</strong>
+          Overview of the computational processing of
+          ultra-long sequencing and Pore-C datasets,
+          illustrating the alternative assembly strategies
+          implemented using minimap2 and miniasm, hifiasm
+          and Verkko.
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <!-- Quality control and validation -->
+      <h4>Genome Assembly Selected Results</h4>
+
+      <p>
+        To investigate the impact of read correction on
+        genome assembly, I generated comparative assemblies
+        of the HG002 reference sample using hifiasm,
+        with and without prior read correction.
+      </p>
+
+      <p>
+        I visualised the resulting assembly graphs using
+        Bandage to assess differences in graph complexity,
+        fragmentation and the distribution of assembled
+        sequence components.
+      </p>
+
+      <p>
+        Visual inspection revealed a reduction in the number
+        of small, disconnected components following read
+        correction, suggesting an improvement in assembly
+        contiguity.
+      </p>
+
+      <figure class="project-figure">
+
+        <div class="assembly-comparison">
+
+          <div>
+            <strong>A | Before read correction</strong>
+
+            <a href="../images/t2t-dotplot.png"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <img
+                src="../images/t2t-dotplot.png"
+                alt="HG002 hifiasm assembly graph before read correction"
+                loading="lazy">
+            </a>
+          </div>
+
+          <div>
+            <strong>B | After read correction</strong>
+
+            <a href="../images/t2t-dotplot-with-read-correction.png"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <img
+                src="../images/t2t-dotplot-with-read-correction.png"
+                alt="HG002 hifiasm assembly graph after read correction"
+                loading="lazy">
+            </a>
+          </div>
+
+        </div>
+
+        <figcaption>
+          <strong>Figure 4 | Impact of read correction on
+          HG002 genome assembly.</strong>
+          Comparative Bandage visualisations of hifiasm
+          assemblies generated using reads before (A)
+          and after (B) read correction.
+          <br>
+          <em>Click either image to enlarge.</em>
+        </figcaption>
+
+      </figure>
+
+      <!-- Key findings and technical challenges -->
+
+      <h4>Code</h4>
+
+      <p>
+        Selected Bash commands, AWK scripts and computational
+        workflows illustrating my experience in long-read
+        sequencing data processing, genome assembly, consensus
+        polishing and high-performance computing (HPC).
+      </p>
+
+      <p>
+        Examples have been adapted using generic HG002
+        filenames to illustrate the computational approaches
+        implemented throughout this project.
+      </p>
+
+      <p>
+        <strong><em>Note:</em></strong>
+        <em>
+          Internal file paths, project identifiers, proprietary
+          information and selected configuration parameters
+          have been omitted. The following examples represent
+          selected excerpts from the original workflows.
+        </em>
+      </p>
+
+
+      <!-- 1. QUALITY CONTROL AND FILTERING -->
+
+      <div class="code-snippet">
+
+        <h4>
+          Long-read quality control and filtering on HPC
+        </h4>
+
+        <p>
+          Assessment of raw sequencing read quality using
+          NanoPlot, followed by length and quality-based
+          filtering using fastcat and NanoFilt. Computational
+          jobs were submitted through Grid Engine using
+          qsub, with computational resources allocated
+          independently for each processing stage.
+        </p>
+
+        <p>
+          <strong>Step 1 — Raw sequencing quality assessment</strong>
+        </p>
+
+        <pre><code>echo "NanoPlot --fastq hg002.fastq.gz \
+          -o nanoplot_output_raw" | \
+          qsub -V -cwd -pe mt 8 -l m_mem_free=8G</code></pre>
+
+        <p>
+          <strong>Step 2 — Read length and quality filtering</strong>
+        </p>
+
+        <pre><code>echo "fastcat hg002.fastq.gz | \
+          NanoFilt -l 10000 -q 10 | \
+          gzip &gt; filtered_hg002.fastq.gz" | \
+          qsub -V -cwd -pe mt 8 -l m_mem_free=16G</code></pre>
+
+        <p>
+          <strong>Filtering criteria</strong>
+        </p>
+
+        <ul>
+          <li>Minimum read length of 10 kb</li>
+          <li>Minimum mean read quality of Q10</li>
+          <li>Compressed FASTQ output for downstream analysis</li>
+        </ul>
+
+    </div>
+
+
+      <!-- 2. READ CORRECTION -->
+
+      <div class="code-snippet">
+
+        <h4>
+          Long-read error correction using Dorado
+        </h4>
+
+        <p>
+          I performed read correction using Oxford Nanopore's
+          Dorado software, which incorporates the HERRO
+          algorithm to improve individual read accuracy
+          prior to de novo genome assembly.
+        </p>
+
+        <pre><code># Perform long-read error correction
+      dorado correct uncorrected_hg002.fastq \
+          &gt; corrected_reads.fasta</code></pre>
+
+        <p>
+          I subsequently generated independent genome
+          assemblies using corrected and uncorrected reads
+          to investigate the impact of read correction on
+          assembly fragmentation, contiguity and overall
+          assembly graph complexity.
+        </p>
+
+    </div>
+
+
+      <!-- 3. MINIMAP2, MINIASM, RACON AND MEDAKA -->
+
+      <div class="code-snippet">
+
+        <h4>
+          De novo genome assembly and iterative polishing
+          using minimap2, miniasm, Racon and Medaka
+        </h4>
+
+        <p>
+          I implemented an overlap-based genome assembly
+          workflow incorporating all-versus-all read overlap
+          detection, assembly graph construction, sequence
+          extraction and successive rounds of consensus
+          polishing to improve assembly accuracy.
+        </p>
+
+        <p>
+          <strong>Step 1 — All-versus-all read overlap detection</strong>
+        </p>
+
+        <pre><code>echo "minimap2 -x ava-ont \
+          hg002.fastq.gz hg002.fastq.gz \
+          &gt; overlaps.paf" | \
+          qsub -V -cwd -pe mt 8 -l m_mem_free=16G</code></pre>
+
+        <p>
+          <strong>Step 2 — Assembly graph construction</strong>
+        </p>
+
+        <pre><code>miniasm -f hg002.fastq.gz \
+          overlaps.paf \
+          &gt; assembly.gfa</code></pre>
+
+        <p>
+          <strong>Step 3 — Conversion from GFA to FASTA</strong>
+        </p>
+
+        <pre><code>awk '/^S/{print "&gt;"$2"\n"$3}' \
+          assembly.gfa &gt; assembly.fa</code></pre>
+
+        <p>
+          <strong>Step 4 — Alignment of reads to the
+          draft assembly</strong>
+        </p>
+
+        <pre><code>minimap2 -x map-ont -t 32 \
+          assembly.fa hg002.fastq.gz \
+          &gt; aln_round0.paf</code></pre>
+
+        <p>
+          <strong>Step 5 — First round of Racon polishing</strong>
+        </p>
+
+        <pre><code>racon -t 16 \
+          hg002.fastq.gz \
+          aln_round0.paf \
+          assembly.fa \
+          &gt; racon_round1.fa</code></pre>
+
+        <p>
+          <strong>Step 6 — Read realignment following polishing</strong>
+        </p>
+
+        <pre><code>minimap2 -x map-ont -t 32 \
+          racon_round1.fa hg002.fastq.gz \
+          &gt; aln_round1.paf</code></pre>
+
+        <p>
+          <strong>Step 7 — Second round of Racon polishing</strong>
+        </p>
+
+        <pre><code>racon -t 8 \
+          hg002.fastq.gz \
+          aln_round1.paf \
+          racon_round1.fa \
+          &gt; racon_round2.fa</code></pre>
+
+        <p>
+          <strong>Step 8 — Final consensus polishing
+          using Medaka</strong>
+        </p>
+
+        <pre><code>medaka_consensus \
+          -i hg002.fastq.gz \
+          -d racon_round2.fa \
+          -o medaka_out \
+          -t 16</code></pre>
+
+        </div>
+
+
+      <!-- 4. VERKKO AND PORE-C -->
+
+      <div class="code-snippet">
+
+        <h4>
+          Genome assembly and Pore-C integration using Verkko
+        </h4>
+
+        <p>
+          I implemented a genome assembly workflow using
+          Verkko, integrating error-corrected Nanopore reads,
+          uncorrected ultra-long reads and Pore-C chromatin
+          contact data to support long-range genome assembly
+          and haplotype resolution.
+        </p>
+
+        <p>
+          <strong>Complementary sequencing inputs</strong>
+        </p>
+
+        <ul>
+          <li>
+            <strong>Corrected reads:</strong>
+            High-accuracy sequence information for
+            assembly graph construction.
+          </li>
+
+          <li>
+            <strong>Ultra-long reads:</strong>
+            Long-range sequence information to assist
+            with resolving repetitive genomic regions.
+          </li>
+
+          <li>
+            <strong>Pore-C reads:</strong>
+            Chromatin contact information to support
+            phasing and scaffolding.
+          </li>
+        </ul>
+
+        <pre><code># Genome assembly using Verkko
+      verkko -d asm \
+          --hifi corrected_reads.fasta \
+          --nano uncorrected_hg002.fastq \
+          --porec porec_hg002.fastq.gz \
+          --no-correction</code></pre>
+
+        <p>
+          Following assembly, I performed consensus polishing
+          using Medaka and subsequently evaluated the
+          resulting assembly alongside alternative
+          assembly strategies.
+        </p>
+
+    </div>
+
+
+      <!-- 5. HIFIASM ASSEMBLY -->
+
+      <div class="code-snippet">
+
+        <h4>
+          Telomere-aware genome assembly and reference
+          alignment using hifiasm
+        </h4>
+
+        <p>
+          I implemented a genome assembly workflow using
+          hifiasm, incorporating the human telomeric repeat
+          motif to support the preservation of telomeric
+          sequences during assembly.
+        </p>
+
+        <p>
+          I independently generated assemblies using both
+          corrected and uncorrected Nanopore reads to
+          investigate the influence of read correction
+          on assembly quality and structural complexity.
+        </p>
+
+        <p>
+          <strong>Step 1 — Telomere-aware genome assembly</strong>
+        </p>
+
+        <pre><code>hifiasm --ont \
+          --telo-m CCCTAA \
+          -t 45 \
+          -o pipeline.asm 
+          reads.fastq</code></pre>
+
+        <p>
+          <strong>Step 2 — Extraction of primary contigs
+          and conversion to FASTA</strong>
+        </p>
+
+        <pre><code>awk '/^S/{print "&gt;"$2"\n"$3}' \
+          pipeline.asm.bp.p_ctg.gfa \
+          &gt; assembly.fa</code></pre>
+
+        <p>
+          <strong>Step 3 — Alignment against the human
+          reference genome</strong>
+        </p>
+
+        <pre><code>minimap2 -x asm5 -t 32 \
+          GRCh38.fna \
+          assembly.fa \
+          &gt; overlaps.paf</code></pre>
+
+        <p>
+          The resulting alignments supported subsequent
+          reference-based assessment of assembly structure,
+          chromosomal organisation and genomic complexity.
+          Assembly graphs were additionally visualised
+          using Bandage to investigate fragmentation and
+          graph connectivity.
+        </p>
+
+    </div>
+
+    </article>
+
+    <!-- Bottom navigation -->
+
+    <nav class="blog-back" aria-label="Back to portfolio">
+      <a href="../index.html#projects">
+        ← Back to Research Portfolio
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+
+</html>

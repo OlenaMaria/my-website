@@ -1044,3 +1044,206 @@ section a {
   margin: 20px auto;
   padding: 12px;
 }
+
+/* ========================================
+   Individual Research Project Pages
+   ======================================== */
+
+.research-page {
+  max-width: 900px;
+}
+
+/* Project header */
+
+.research-header {
+  margin-bottom: 32px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e1d0db;
+}
+
+/* Project title */
+
+.research-title {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #322936;
+  margin: 0 0 12px;
+}
+
+/* Project subtitle */
+
+.research-subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6b5d6d;
+  margin: 0;
+}
+
+/* Project content */
+
+.research-content {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Section headings */
+
+.research-content h2 {
+  font-size: 23px;
+  margin: 36px 0 16px;
+}
+
+.research-content h3 {
+  font-size: 19px;
+  margin: 28px 0 14px;
+}
+
+.research-content h4 {
+  font-size: 17px;
+  margin: 24px 0 12px;
+}
+
+/* Bottom navigation */
+
+.research-page > .blog-back:last-child {
+  margin-top: 40px;
+  margin-bottom: 0;
+  padding-top: 20px;
+  border-top: 1px solid #e1d0db;
+}
+
+/* ========================================
+   Research Project – Code Blocks
+   ======================================== */
+
+.research-code {
+  margin: 28px 0;
+  min-width: 0;
+}
+
+/* Separate individual code examples */
+
+.research-code + .research-code {
+  border-top: 1px solid #e1d0db;
+  padding-top: 24px;
+}
+
+/* Code example headings */
+
+.research-code h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #322936;
+  margin: 0 0 12px;
+}
+
+/* Code explanations */
+
+.research-code p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+/* Code container */
+
+.research-code pre {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  background: #282532;
+  color: #f2edf5;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 16px 0;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+/* Python and Bash code */
+
+.research-code pre code {
+  display: block;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 13px;
+  white-space: pre;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+}
+
+/* Notebook and source links */
+
+.research-code a {
+  color: #7c3e65;
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.research-code a:hover {
+  color: #63304f;
+}
+
+/* Mobile formatting */
+
+@media (max-width: 600px) {
+
+  .research-code pre {
+    padding: 14px;
+  }
+
+  .research-code pre code {
+    font-size: 12px;
+  }
+
+}
+
+/* Research pages – code formatting */
+
+main.research-page .research-content pre {
+  background: #EBE5EF;
+  color: #403449;
+  border: 1px solid #DCD1E3;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+main.research-page .research-content pre code {
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+  padding: 0;
+  border: none;
+}
+
+/* Research project introductory questions */
+
+.project-question {
+  display: block;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  color: #493b49;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+/* Click indicator for individual project pages */
+
+.research-project[data-page] > summary::after {
+  content: "👆";
+  font-size: 18px;
+  font-weight: normal;
+}

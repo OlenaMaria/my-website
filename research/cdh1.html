@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Cdh1 – Single-Cell Transcriptomics | Olena-Maria Balta</title>
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+  >
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <main class="research-page">
+
+    <!-- Navigation back to the research portfolio -->
+
+    <nav class="blog-back" aria-label="Back navigation">
+      <a href="../index.html#projects">
+        ← Back to Research Portfolio
+      </a>
+    </nav>
+
+    <!-- Project heading -->
+
+    <header class="research-header">
+
+      <h1 class="research-title">
+        Cdh1 – Single-Cell Transcriptomics Illumina Analysis
+      </h1>
+
+      <p class="research-subtitle">
+        Single-Cell Analysis · Computational Biology
+      </p>
+
+    </header>
+
+    <!-- Project content -->
+
+    <article class="research-content">
+
+            <!-- Research Question -->
+      <h4>Research question</h4>
+
+      <p>
+        Does <em>Cdh1</em> act like a clockstop in the planarian cell cycle machinery?
+      </p>
+
+      <p>
+        Using the regenerative flatworm
+        <em>Schmidtea mediterranea</em> as a model organism,
+        we investigated how cell cycle progression influences
+        stem cell specialisation, differentiation and cell
+        fate diversification, with a particular focus on the
+        cell cycle regulator <em>cdh1</em>.
+      </p>
+
+      <!-- Statement of Contribution -->
+      <h4>Statement of Contribution</h4>
+
+      <p>
+        As the principal bioinformatician and second author
+        on this study, I worked alongside Sophie Peron on
+        the single-cell analysis of 128,112 cells across
+        two independently generated datasets.
+      </p>
+
+      <p>
+        My work spanned raw sequencing data processing,
+        expression matrix generation, quality control,
+        batch integration, clustering, cell-type annotation,
+        differential gene expression and differential abundance analysis.
+      </p>
+
+      <p>
+        I independently selected and implemented computational
+        approaches using Scanpy, Harmony, scCODA and milopy.
+        I manually evaluated each of the 91 clusters,
+        combining statistical marker identification through
+        Wilcoxon tests and logistic regression with known
+        biological markers, published reference atlases
+        and previously annotated datasets.
+      </p>
+
+      <p>
+        I also contributed to figure preparation, biological
+        interpretation and manuscript writing.
+      </p>
+      <p>
+        <strong>Note:</strong>      
+        <em> Unless otherwise indicated, all analyses and figures presented below represent my independent computational contribution to this study. Contributions from
+        collaborators are explicitly acknowledged where applicable. </em>
+      </p>
+
+      <!-- Experimental design -->
+      <h4>Experimental Design</h4>
+
+      <p>
+        Two complementary single-cell RNA sequencing experiments
+        were conducted.
+      </p>
+
+      <p>
+        <strong>Experiment 1 — Cell Cycle Profiling</strong>
+      </p>
+
+      <p>
+        Cells were sorted according to their DNA content using
+        fluorescence-activated cell sorting (FACS), allowing
+        us to investigate the relationship between cell cycle
+        progression, stem cell specialisation and differentiation.
+      </p>
+
+      <p>
+        <strong>Experiment 2 — Functional Perturbation</strong>
+      </p>
+
+      <p>
+        RNA interference (RNAi) was used to investigate the
+        effects of disrupting cell cycle regulation across
+        three experimental conditions.
+      </p>
+
+      <ul>
+        <li><em>gfp</em> RNAi — Negative control</li>
+        <li><em>cdh1</em> RNAi — Disruption of cell cycle exit</li>
+        <li><em>h2b</em> RNAi — Positive control</li>
+      </ul>
+
+      <p>
+        Both experiments were profiled using SPLiT-seq (combinatorial barcoding method) and
+        subsequently integrated to investigate cell population
+        dynamics and transcriptional changes at single-cell
+        resolution.
+      </p>
+      <!-- Experimental design figure -->
+      <figure class="research-figure">
+
+        <a href="../images/cdh1-experimental-design.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-experimental-design.png"
+            alt="Experimental design of the two single-cell
+                experiments investigating cell cycle
+                progression."
+            loading="lazy"
+          >
+
+        </a>
+
+        <figcaption>
+          <strong>Figure 1 | Experimental design.</strong>
+          (A) Cell sorting according to DNA content.
+          (B) RNAi perturbation across three experimental
+          conditions, each with two biological replicates.
+          Both datasets were subsequently integrated for
+          single-cell transcriptomic analysis.
+          <br>
+          <em>Source: Peron, Balta et al. (2026), Figure 1A–B.</em>
+        </figcaption>
+
+      </figure>
+
+      <!-- Analysis Workflow -->
+      <h4>Computational Workflow</h4>
+
+      <p>
+        I developed a computational workflow organised into six
+        Jupyter notebooks, covering the integration, statistical
+        analysis and annotation of two independently generated
+        single-cell transcriptomic libraries (L78 and L47).
+      </p>
+
+      <!-- Computational workflow figure -->
+      <figure class="research-figure">
+
+        <a href="../images/cdh1-L78-L47-workflow.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-L78-L47-workflow.png"
+            alt="Six-stage single-cell computational workflow
+                for L78 and L47, from count matrices to
+                final cell-type annotation."
+            loading="lazy"
+          >
+
+        </a>
+
+        <figcaption>
+          <strong>Figure 2 | Single-cell computational workflow.</strong>
+          Overview of the six computational notebooks covering
+          preprocessing, Harmony integration, Scrublet doublet
+          removal, clustering, reference-based annotation,
+          neoblast analysis and manual cluster curation.
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+
+      </figure>
+      <!-- Figures and Results -->
+      <h4>Figures and Results</h4>
+      <h5>Single-cell dataset integration and clustering</h5>
+
+      <p>
+        We integrated two independently generated single-cell
+        transcriptomic libraries (L78 and L47) using Harmony. I then performed Leiden clustering
+        and visualised the resulting clusters using UMAP.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-01-integrated-umap.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-01-integrated-umap.png"
+            alt="Integrated UMAP of L78 and L47 coloured by Leiden cluster"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 3 | Integrated single-cell UMAP visualitation of 132k cells.</strong>
+          Each point represents an individual cell, coloured
+          according to its Leiden cluster assignment. Numbers
+          indicate cluster identities prior to doublet removal
+          and final cell-type annotation.
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Supplementary Figure S1A.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <p>
+        To assess the integration of the two libraries, I examined
+        the distribution of cells from each of the ten samples
+        across the integrated UMAP. This allowed me to visually
+        assess sample overlap, identify potential batch effects
+        and investigate differences in cellular composition
+        between experimental conditions.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-02-umap-by-sample.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-02-umap-by-sample.png"
+            alt="Integrated UMAP showing the distribution of cells
+                across ten individual experimental samples"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 4 | Sample distribution following
+          Harmony integration.</strong>
+          Individual UMAPs highlighting cells originating from
+          the four FACS-sorted samples (2C-4C, 2Ca, 2Cb and 4C)
+          and six RNAi samples, comprising two biological
+          replicates for each treatment (<i>gfp</i>,
+          <i>h2b</i> and <i>cdh1</i>).
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Supplementary Figure S3A.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h5>Doublet detection and removal</h5>
+
+      <p>
+        We used Scrublet to identify potential doublets within
+        the two independently generated libraries. We applied
+        library-specific thresholds and examined the distribution
+        of doublet scores across individual Leiden clusters.
+        We identified three clusters (19, 32 and 60) containing
+        a particularly high proportion of predicted doublets.
+        Cells classified as doublets were excluded from
+        downstream analyses.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-03-doublet-analysis.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-03-doublet-analysis.png"
+            alt="Scrublet doublet scores, Leiden clusters enriched
+                in doublets and predicted doublets across the
+                integrated dataset"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 5 | Doublet detection using Scrublet.</strong>
+          <strong>(A)</strong> Distribution of Scrublet doublet
+          scores across the integrated UMAP.
+          <strong>(B)</strong> Leiden clusters containing more
+          than 10% predicted doublets.
+          <strong>(C)</strong> Cells classified as potential
+          doublets (red) prior to their removal.
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Supplementary Figure S1B, E and F.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h5>Cell-type identification and annotation</h5>
+
+      <p>
+        Following quality control and doublet removal, the
+        integrated dataset comprised 128,112 cells distributed
+        across 91 clusters. I evaluated multiple Leiden clustering
+        resolutions before selecting a resolution of 2.5 for
+        downstream annotation.
+      </p>
+
+      <p>
+        I identified cluster-specific marker genes using the
+        Wilcoxon rank-sum test and logistic regression. I then
+        performed reference-based annotation using Scanpy's
+        Ingest functionality, incorporating an extensively annotated single-cell dataset previously published by the Solana Lab.
+      </p>
+
+      <p>
+        I manually evaluated each of the 91 clusters individually,
+        examining statistically identified marker genes, known
+        biological markers, expression patterns and agreement
+        with reference annotations before assigning a final
+        cell-type identity where supported by the evidence.
+        I additionally used hierarchical clustering to examine
+        relationships between clusters and define broader
+        cell-type categories.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-04-cell-types.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-04-cell-types.png"
+            alt="Annotated single-cell UMAP of 128,112 cells
+                across 91 clusters and corresponding cell-type
+                abundance distributions"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 6 | Cell-type identification and
+          annotation.</strong>
+          <strong>(A)</strong> Integrated UMAP of 128,112 cells
+          across 91 clusters, coloured according to their
+          broad cell-type classification.
+          <strong>(B)</strong> Relative abundance of broad
+          cell-type categories and individual cell clusters
+          within the integrated dataset.
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Figure 1C–D.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h5>Neoblast scoring and stem cell characterisation</h5>
+
+      <p>
+        To investigate the relationship between stem cell
+        identity and differentiation, we calculated a neoblast
+        score for each individual cell across the integrated
+        dataset. Neoblasts are the adult stem cells responsible
+        for tissue maintenance and regeneration in planarians.
+      </p>
+
+      <p>
+        We selected the 50 highest-ranking marker genes from
+        each of the two major neoblast clusters using the
+        Wilcoxon rank-sum test, resulting in a combined
+        signature of 58 unique genes. I subsequently calculated
+        the mean neoblast score for each cluster.
+      </p>
+
+      <p>
+        Interestingly, several secretory clusters exhibited
+        relatively high neoblast scores, suggesting that these
+        populations may contain both differentiated cells and
+        their progenitors.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-05-neoblast-scores.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-05-neoblast-scores.png"
+            alt="Single-cell neoblast scores and mean neoblast
+                scores across individual cell clusters"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 7 | Neoblast scoring and stem cell
+          characterisation.</strong>
+          <strong>(A)</strong> UMAP visualisation of individual
+          cells coloured according to their neoblast score.
+          <strong>(B)</strong> Mean neoblast score per cluster,
+          ordered from highest to lowest and grouped into
+          neoblasts, clusters containing progenitors and
+          differentiated cell populations.
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Figure 1E–F.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h5>Phenotypic effects of RNAi-mediated gene knockdown</h5>
+
+      <p>
+        To investigate the functional consequences of disrupting
+        cell-cycle regulation, we examined the effects of
+        <i>cdh1</i> and <i>h2b</i> knockdown using RNAi, with <i>gfp</i> serving as
+        the negative control.
+      </p>
+
+      <p>
+        While control animals maintained normal morphology,
+        <i>h2b</i> knockdown resulted in phenotypes including
+        head regression, whereas <i>cdh1</i> knockdown
+        resulted in the development of dark lesions,
+        indicating impaired tissue homeostasis.
+      </p>
+
+      <p>
+        These observations provided the biological context
+        for my subsequent single-cell analyses, in which
+        I investigated how disrupting cell-cycle regulation
+        affected cellular composition and differentiation.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-06-rnai-phenotypes.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-06-rnai-phenotypes.png"
+            alt="Representative planarian phenotypes following
+                gfp, h2b and cdh1 RNA interference"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 8 | Phenotypic consequences of
+          RNAi-mediated gene knockdown.</strong>
+          Representative images of intact
+          <i>Schmidtea mediterranea</i> following RNAi
+          treatment, illustrating normal morphology in
+          <i>gfp</i> controls, head regression following
+          <i>h2b</i> knockdown and dark lesions following
+          <i>cdh1</i> knockdown. Scale bar = 1 mm.
+          <br>
+          <em>
+            <strong>Image credit:</strong> Photographs
+            courtesy of Sophie Peron.
+          </em>
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Figure 6A.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+      <h5>Regeneration dynamics following RNAi treatment</h5>
+
+      <p>
+        To investigate the functional consequences of disrupting
+        cell-cycle regulation during regeneration, we assessed
+        the ability of planarians to regenerate missing head
+        and tail structures following transverse amputation.
+      </p>
+
+      <p>
+        Regeneration was monitored over a 14-day period across
+        all three experimental conditions. 
+      </p>
+
+      <p>
+        While control animals regenerated rapidly,
+        <i>cdh1</i> knockdown resulted in an approximately
+        six-day delay in regeneration. <i>h2b</i> knockdown caused more pronounced and
+        persistent regeneration defects.
+      </p>
+
+      <p>
+        These findings prompted further investigation into
+        how impaired cell-cycle exit affects stem cell
+        differentiation and the maintenance of differentiated
+        cell populations at single-cell resolution.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-07-regeneration.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-07-regeneration.png"
+            alt="Head and tail regeneration dynamics following
+                gfp, h2b and cdh1 RNAi treatment over 14 days"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 9 | Regeneration dynamics following
+          RNAi-mediated gene knockdown.</strong>
+          Number of animals exhibiting complete head
+          regeneration (left) and tail regeneration (right)
+          at successive time points following amputation.
+          Two biological replicates are shown for each
+          experimental condition.
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Figure 6B.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h5>Differential cell abundance analysis using scCODA</h5>
+
+      <p>
+        To investigate how disruption of cell-cycle regulation
+        affects cellular composition, I performed differential
+        cell abundance analysis using scCODA, a Bayesian
+        statistical framework designed for compositional
+        single-cell data.
+      </p>
+
+      <p>
+        I modelled changes in cell-type abundance across
+        experimental conditions using Bayesian multinomial
+        regression, with <i>gfp</i> RNAi as the reference
+        condition. Posterior parameter estimation was performed
+        using Hamiltonian Monte Carlo (HMC) sampling, controlling
+        the estimated false discovery rate (FDR) at 5%.
+      </p>
+
+      <p>
+        To visualise the direction and magnitude of compositional
+        changes, I additionally calculated log₂ odds ratios
+        using Fisher's exact test and plotted these against
+        the mean neoblast score for each cluster.
+      </p>
+
+      <p>
+        The analysis revealed opposing effects of <i>cdh1</i>
+        and <i>h2b</i> knockdown on neoblast populations.
+        The two largest neoblast clusters increased from
+        12.9% of all cells in the control condition to 28.0%
+        following <i>cdh1</i> knockdown, while decreasing
+        to 5.77% following <i>h2b</i> knockdown.
+      </p>
+
+      <p>
+        Interestingly, both treatments resulted in the
+        depletion of progenitor populations. The accumulation
+        of neoblasts alongside the depletion of progenitors
+        following <i>cdh1</i> knockdown supported the
+        hypothesis that cell-cycle exit is required for
+        successful differentiation.
+      </p>
+
+      <figure class="project-figure">
+        <a href="../images/cdh1-08-cell-abundance.png"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            src="../images/cdh1-08-cell-abundance.png"
+            alt="Bayesian differential cell abundance analysis
+                using scCODA across neoblasts, progenitors and
+                differentiated cell populations following
+                cdh1 and h2b knockdown"
+            loading="lazy">
+        </a>
+
+        <figcaption>
+          <strong>Figure 10 | Differential cell abundance
+          analysis using scCODA.</strong>
+          Bubble plots showing the relationship between mean
+          neoblast scores and log₂ odds ratios following
+          <i>cdh1</i> and <i>h2b</i> knockdown relative to
+          <i>gfp</i> controls. Bubble size represents the
+          number of cells within each cluster, while colour
+          represents cell-type identity. Coloured outlines
+          indicate credible changes in relative abundance
+          identified by scCODA (FDR = 0.05).
+          <br>
+          <em>
+            Source: Adapted from
+            <a href="https://doi.org/10.64898/2026.09.16.750956"
+              target="_blank"
+              rel="noopener noreferrer">
+              Peron et al. (2026)
+            </a>,
+            Figure 7A.
+          </em>
+          <br>
+          <em>Click the figure to enlarge.</em>
+        </figcaption>
+      </figure>
+
+      <h4>Key Findings</h4>
+
+      <blockquote>
+        <p>
+          “We found that progenitor populations from multiple
+          lineages contain actively cycling cells enriched in
+          the 4C state. Cell fate acquisition to most cell types
+          is acquired progressively during neoblast differentiation.
+        </p>
+
+        <p>
+          Comparative analysis of cell cycle regulators confirmed
+          a simplified regulatory repertoire in <i>Schmidtea</i>,
+          supporting a central role for <i>cdh1</i> in controlling
+          cell cycle exit. RNAi-mediated knockdown of
+          <i>cdh1</i> caused homeostasis defects, impaired
+          regeneration, accumulation of neoblasts and depletion
+          of progenitors.
+        </p>
+
+        <p>
+          <strong>
+            Together, our findings demonstrate that cell cycle
+            exit is required for terminal differentiation but
+            not for neoblast specialisation.
+          </strong>
+          Instead, lineage commitment is initiated in actively
+          cycling neoblasts, whereas terminal differentiation
+          depends on <i>cdh1</i>-mediated cell cycle exit.”
+        </p>
+
+        <cite>
+          Excerpt from the abstract of
+          <a href="https://doi.org/10.64898/2026.09.16.750956"
+            target="_blank"
+            rel="noopener noreferrer">
+            Peron et al. (2026)
+          </a>,
+          bioRxiv preprint. Emphasis added.
+        </cite>
+      </blockquote>
+      
+      <!-- Code and Publications -->
+      <h4>Code</h4>
+
+      <p>
+        Selected Python code snippets from my analysis,
+        with links to the corresponding Jupyter notebooks
+        for the complete computational workflow.
+      </p>
+
+      <div class="code-snippet">
+
+        <h4>
+          Bayesian differential abundance analysis using scCODA
+        </h4>
+
+        <p>
+          Preparation of compositional single-cell data,
+          Bayesian model specification, Hamiltonian Monte Carlo
+          sampling and false discovery rate control.
+        </p>
+
+        <pre><code># Prepare compositional data
+      comp_data_gfp_cdh1 = sccoda.util.cell_composition_data.from_scanpy(
+          gfp_cdh1,
+          cell_type_identifier='annotated_names',
+          sample_identifier='Sample',
+          covariate_df=cov_df_gfp_cdh1
+      )
+
+      # Define Bayesian compositional model
+      model_cdh1 = mod.CompositionalAnalysis(
+          comp_data_gfp_cdh1,
+          formula="C(Cond, Treatment('Cdh1'))"
+      )
+
+      # Perform Hamiltonian Monte Carlo sampling
+      sim_results_cdh1 = model_cdh1.sample_hmc()
+
+      # Control the estimated false discovery rate
+      sim_results_cdh1.set_fdr(est_fdr=0.05)
+
+      # Extract credible effects
+      print(sim_results_cdh1.credible_effects())</code></pre>
+
+        <p class="notebook-link">
+          <a href="https://github.com/OlenaMaria/CellCycle_Schmidtea/blob/main/Figures/Peron_et_al_2025_Fig7_scoda-Cdh1.ipynb"
+            target="_blank"
+            rel="noopener noreferrer">
+            View full Jupyter notebook on GitHub ↗
+          </a>
+        </p>
+
+    </div>
+
+      <div class="code-snippet">
+
+      <h4>
+        Custom Python function for cell-type enrichment analysis
+      </h4>
+
+      <p>
+        A custom Python function that constructs contingency
+        tables for individual cell clusters, calculates odds
+        ratios using Fisher's exact test and quantifies
+        differences in relative cell abundance between
+        experimental conditions.
+      </p>
+
+      <p>
+        The resulting log₂ odds ratios were used to visualise
+        the direction and magnitude of compositional changes,
+        while statistical inference was performed using scCODA.
+      </p>
+
+      <pre><code>def FisherTest(adata, clusteringlayer, samples_name, s1, s2):
+
+        # Group cells by experimental condition
+        cell_numbers = adata.obs[
+            [samples_name, clusteringlayer]
+        ].groupby(samples_name)
+
+        cellcounts = {}
+
+        # Calculate cell counts per cluster
+        for i in adata.obs[samples_name].cat.categories:
+            cellcounts[i] = (
+                cell_numbers.get_group(i)[clusteringlayer]
+                .value_counts()
+                .rename(i)
+                .sort_index()
+            )
+
+        counts_df = pd.DataFrame.from_dict(cellcounts)
+
+        oddsdict = {}
+        pvalsdict = {}
+
+        # Construct contingency tables for each cluster
+        for j in adata.obs[clusteringlayer].cat.categories:
+
+            cl_counts = counts_df.loc[j, [s1, s2]].to_list()
+
+            ncl_counts = (
+                counts_df[[s1, s2]].sum()
+                - counts_df.loc[j, [s1, s2]]
+            ).to_list()
+
+            # Perform Fisher's exact test
+            oddsratio, pvalue = stats.fisher_exact(
+                [cl_counts, ncl_counts]
+            )
+
+            oddsdict[j] = oddsratio
+            pvalsdict[j] = pvalue
+
+        # Calculate percentage-point differences
+        percs_df = (
+            counts_df[[s2, s1]]
+            / counts_df[[s2, s1]].sum(axis=0) * 100
+        )
+
+        percs_diff = percs_df[s1] - percs_df[s2]
+
+        # Combine statistical results
+        fisher_df = pd.concat(
+            [
+                pd.Series(pvalsdict),
+                pd.Series(oddsdict),
+                percs_diff
+            ],
+            axis=1,
+            keys=['pvals', 'odds', '%diff']
+        )
+
+        return fisher_df, counts_df</code></pre>
+
+      <p class="notebook-link">
+        <a href="https://github.com/OlenaMaria/CellCycle_Schmidtea/blob/main/Figures/Peron_et_al_2025_Fig7_scoda-Cdh1.ipynb"
+          target="_blank"
+          rel="noopener noreferrer">
+          View full Jupyter notebook on GitHub ↗
+        </a>
+      </p>
+
+    </div>
+
+    <div class="code-snippet">
+
+      <h4>
+        Cluster-level quality control and data aggregation
+      </h4>
+
+      <p>
+        Calculation and integration of cluster-level quality
+        control metrics using Pandas, including average
+        doublet scores, gene detection rates and cluster
+        sizes to support manual cluster evaluation.
+      </p>
+
+      <pre><code># Calculate average doublet score per cluster
+    avg_doublet_score = (
+        adata.obs.groupby('leiden_2.5')['doublet_score']
+        .mean()
+        .sort_values(ascending=False)
+    )
+
+    # Calculate average number of detected genes
+    avg_n_genes = (
+        adata.obs.groupby('leiden_2.5')['n_genes']
+        .mean()
+        .sort_values(ascending=False)
+    )
+
+    # Calculate the number of cells per cluster
+    cluster_size = (
+        adata.obs.groupby('leiden_2.5')
+        .count()['Experiment']
+    )
+
+    # Combine quality control metrics
+    score = pd.DataFrame({
+        'doublet_score': avg_doublet_score.sort_index(),
+        'n_genes': avg_n_genes.sort_index(),
+        'cluster_size': cluster_size
+    }).dropna()
+
+    # Store results in the AnnData object
+    adata.uns['doublet_score_' + clusteringlayer] = (
+        avg_doublet_score.to_dict()
+    )
+
+    adata.uns['n_genes_' + clusteringlayer] = (
+        avg_n_genes.to_dict()
+    )</code></pre>
+
+      <p class="notebook-link">
+        <a href="https://github.com/OlenaMaria/CellCycle_Schmidtea/blob/main/Analysis/2.%20matrix%20processing/Notebook_4_Smed_L78_L47_20250523_Stem_Cell_Analysis.ipynb"
+          target="_blank"
+          rel="noopener noreferrer">
+          View full Jupyter notebook on GitHub ↗
+        </a>
+      </p>
+
+    </div>
+
+
+    <div class="code-snippet">
+
+      <h4>
+        Multi-resolution clustering and statistical marker identification
+      </h4>
+
+      <p>
+        Automated Leiden clustering across five resolutions,
+        followed by marker gene identification using logistic
+        regression and the Wilcoxon rank-sum test. Results
+        were stored independently for each resolution to
+        facilitate comparative analysis and subsequent
+        manual cluster annotation.
+      </p>
+
+      <pre><code># Define clustering resolutions
+    resolutions = [1, 1.5, 2, 2.5, 3]
+
+    # Perform Leiden clustering at each resolution
+    for i in resolutions:
+
+        sc.tl.leiden(
+            adata,
+            resolution=i,
+            key_added='leiden_' + str(i)
+        )
+
+        sc.pl.umap(
+            adata,
+            color='leiden_' + str(i)
+        )
+
+    # Retrieve clustering layers
+    leiden_names = adata.obs.columns[
+        adata.obs.columns.str.contains('leiden')
+    ].to_list()
+
+    # Identify markers using logistic regression
+    for leiden_i in leiden_names:
+
+        sc.tl.rank_genes_groups(
+            adata,
+            leiden_i,
+            method='logreg',
+            key_added='rank_genes_groups_logreg_' + str(leiden_i)
+        )
+
+    # Identify markers using the Wilcoxon test
+    for leiden_i in leiden_names:
+
+        sc.tl.rank_genes_groups(
+            adata,
+            leiden_i,
+            method='wilcoxon',
+            key_added='rank_genes_groups_wilcox_' + str(leiden_i)
+        )</code></pre>
+
+      <p class="notebook-link">
+        <a href="https://github.com/OlenaMaria/CellCycle_Schmidtea/blob/main/Analysis/2.%20matrix%20processing/Notebook_1.5_Smed_L78-L47_20250523_Preprocessing_doublets.ipynb"
+          target="_blank"
+          rel="noopener noreferrer">
+          View full Jupyter notebook on GitHub ↗
+        </a>
+      </p>
+
+    </div>
+
+
+    <div class="code-snippet">
+
+      <h4>
+        Doublet detection using Scrublet
+      </h4>
+
+      <p>
+        Independent doublet detection across two single-cell
+        libraries using experiment-specific thresholds.
+        Predicted doublet identities and associated scores
+        were subsequently incorporated into the combined
+        AnnData object for downstream quality control.
+      </p>
+
+      <pre><code># Separate the two experimental libraries
+    batch_1 = adata[adata.obs['Experiment'] == 'RNAi']
+    batch_2 = adata[adata.obs['Experiment'] == 'FACS']
+
+    # Doublet detection in the RNAi library
+    sc.external.pp.scrublet(
+        batch_1,
+        batch_key='Experiment',
+        expected_doublet_rate=0.1,
+        threshold=0.42
+    )
+
+    # Doublet detection in the FACS library
+    sc.external.pp.scrublet(
+        batch_2,
+        batch_key='Experiment',
+        expected_doublet_rate=0.1,
+        threshold=0.31
+    )
+
+    # Integrate doublet scores and predictions
+    for experiment, batch in [('RNAi', batch_1), ('FACS', batch_2)]:
+
+        mask = adata.obs['Experiment'] == experiment
+
+        adata.obs.loc[mask, 'doublet_score'] = (
+            batch.obs['doublet_score']
+        )
+
+        adata.obs.loc[mask, 'predicted_doublet'] = (
+            batch.obs['predicted_doublet']
+        )
+
+    # Summarise predicted doublets
+    adata.obs['predicted_doublet'].value_counts()</code></pre>
+
+      <p class="notebook-link">
+        <a href="https://github.com/OlenaMaria/CellCycle_Schmidtea/blob/main/Analysis/2.%20matrix%20processing/Notebook_0_Smed_L78-L47_20250523_Matrix.ipynb"
+          target="_blank"
+          rel="noopener noreferrer">
+          View full Jupyter notebook on GitHub ↗
+        </a>
+      </p>
+
+    </div>
+
+    </article>
+
+    <!-- Bottom navigation -->
+
+    <nav class="blog-back" aria-label="Back to portfolio">
+      <a href="../index.html#projects">
+        ← Back to Research Portfolio
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+
+</html>

@@ -75,3 +75,19 @@ getSelectedSkills().slice(4).forEach(checkbox => {
   checkbox.checked = false;
 });
 updateBuilder();
+
+// Research portfolio – open individual project pages
+
+document.querySelectorAll(".research-project[data-page]")
+  .forEach((project) => {
+
+    const summary = project.querySelector("summary");
+
+    if (!summary) return;
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.location.href = project.dataset.page;
+    });
+
+  });

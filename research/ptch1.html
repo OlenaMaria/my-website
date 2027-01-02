@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investigating PTCH1 in Gorlin syndrome | Olena-Maria</title>
+  <meta name="description" content="My MSc research at the University of Manchester explored how whole-exome sequencing and variant interpretation could help explain Gorlin syndrome in three cases.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Page-specific styles, including a fallback for standalone previews. */
+    * {box-sizing:border-box}
+    body {margin:0;background:#fff6f7;color:#302834;font:16px/1.7 "DM Sans",Arial,sans-serif}
+    .ptch {--ink:#302834;--plum:#7c3e65;--line:#e7d9e0;--sub:#665a68;--rose:#faf1f5;
+      width:min(860px,calc(100% - 32px));margin:40px auto;background:#fffdfd;
+      padding:clamp(24px,5vw,54px);border:1px solid #e1d0db;border-radius:16px;}
+    .ptch a {color:var(--plum);text-underline-offset:4px}
+    .ptch a:hover {text-decoration:underline}
+    .ptch a:focus-visible {outline:3px solid #ae668a;outline-offset:5px}
+    .ptch .blog-back {margin:0;font-weight:700}
+    .ptch .blog-back a {text-decoration:none}
+    .ptch .blog-back a:hover {text-decoration:underline}
+    .ptch .research-header {margin:40px 0 0;padding:0;border:0}
+    .ptch .kicker {font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--plum);font-weight:700;margin:0 0 10px}
+    .ptch .research-title {font:700 clamp(2.7rem,6.2vw,4rem)/1.05 "Caveat",cursive;
+      margin:0 0 18px;color:var(--ink);text-wrap:balance}
+    .ptch .research-subtitle {font-size:1.02rem;line-height:1.6;margin:0;color:var(--sub)}
+    .ptch .trace {display:block;width:100%;height:auto;margin:24px 0 0}
+    .ptch .jump {display:flex;flex-wrap:wrap;gap:7px 22px;border-block:1px solid var(--line);padding:14px 0;margin:0 0 34px;font-size:.92rem}
+    .ptch .jump a {font-weight:700;text-decoration:none}
+    .ptch .jump a:hover {text-decoration:underline}
+    .ptch .research-content {padding:0;margin:0}
+    .ptch section {margin:34px 0 0;padding:0;border:none;scroll-margin-top:25px}
+    .ptch h2 {font-size:1.38rem;line-height:1.35;margin:0 0 13px;color:var(--ink);letter-spacing:-.02em}
+    .ptch h3 {font-size:1.02rem;line-height:1.4;margin:0 0 4px;color:var(--ink)}
+    .ptch p {margin:0 0 15px}
+    .ptch p:last-child {margin-bottom:0}
+    .ptch .question {font-size:1.18rem;line-height:1.48;font-weight:700;color:var(--plum)}
+    .ptch .credit {color:var(--sub);font-size:.92rem}
+    .ptch .research-figure {margin:20px 0;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:#fff;max-width:100%}
+    .ptch .research-figure figcaption {font-size:.87rem;line-height:1.55;color:var(--sub);border-top:1px solid var(--line);margin:20px 0 0;padding:13px 0 0}
+    .ptch figcaption strong {color:var(--plum)}
+    .ptch .finding {background:var(--rose);padding:22px 24px;border-radius:0 12px 12px 0;border-left:3px solid var(--plum)}
+    .ptch .finding h2 {color:var(--plum)}
+    .ptch footer {margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+    .ptch footer p {font-size:.88rem;color:var(--sub)}
+    .ptch footer nav {padding-top:12px}
+    @media(max-width:570px){
+      .ptch {margin:12px auto;width:calc(100% - 20px);padding:24px 19px}
+      .ptch .research-header {margin-top:28px}
+      .ptch .research-title {font-size:clamp(2.15rem,9.7vw,2.7rem)}
+      .ptch .jump {gap:6px 16px;font-size:.86rem}
+      .ptch .trace {height:62px;object-fit:cover;margin-top:10px}
+      .ptch .finding {padding:18px}
+    }
+    @media print {.ptch {width:100%;border:0;margin:0;padding:0}.ptch nav{display:none}.ptch figure,.ptch .finding{break-inside:avoid}}
+    .ptch .figs {display:grid;grid-template-columns:1fr 1.22fr;gap:16px;margin:20px 0}
+    .ptch .figs figure {display:flex;flex-direction:column;min-width:0;margin:0;padding:15px}
+    .ptch .view {display:block;position:relative;max-width:100%;cursor:zoom-in;border-radius:6px}
+    .ptch .view img {display:block;width:100%;height:auto;margin:0 auto;max-width:100%;border-radius:5px}
+    .ptch .figs .view {display:flex;align-items:center;justify-content:center;min-height:250px}
+    .ptch .figs img {width:auto;max-height:250px;object-fit:contain}
+    .ptch .view:after {content:'⤢';position:absolute;right:5px;bottom:5px;display:grid;place-items:center;
+      width:28px;height:28px;border-radius:50%;font:bold 20px/1 Arial,sans-serif;
+      color:var(--plum);background:rgba(255,253,254,.96);border:1px solid var(--line)}
+    .ptch .view:hover:after,.ptch .view:focus:after {background:var(--plum);color:white}
+    .ptch .source {display:block;font-size:.82rem;margin-top:9px;line-height:1.5}
+    .ptch .pathway {display:grid;align-items:center;grid-template-columns:1.15fr 1fr;gap:22px}
+    .ptch .pathway figcaption {border-top:0;margin:0;padding:0}
+    .ptch .pathway figcaption strong {display:block;margin-bottom:6px}
+    .ptch .design {max-width:600px;margin:0 auto}
+    .ptch .design:after {bottom:1px;right:1px}
+    .ptch h3 {margin:26px 0 8px;font-size:1.1rem}
+    .ptch .jump a {margin-right:16px}
+    .ptch .jump {column-gap:5px}
+    .ptch .hint {font-style:italic;font-size:.89rem;color:var(--sub)}
+    .ptch .finding {margin-top:32px}
+    .ptch figcaption, .ptch p {overflow-wrap:anywhere}
+    #ptch-viewer {color:#302637;background:white;border:none;border-radius:14px;padding:0;
+      max-width:96vw;max-height:95vh;width:fit-content;box-shadow:0 12px 80px #30263733}
+    #ptch-viewer:not([open]) {display:none}
+    #ptch-viewer::backdrop {background:rgba(37,23,34,.65)}
+    #ptch-viewer .controls {display:flex;align-items:center;padding:10px 14px;gap:12px;flex-wrap:wrap}
+    #ptch-viewer .controls strong {margin-right:auto;color:#7c3e65}
+    #ptch-viewer button {font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;padding:6px 12px;color:#723457;background:#faf1f5;border:1px solid #e1d0db;border-radius:7px}
+    #ptch-viewer .scroll {overflow:auto;max-height:calc(92vh - 72px);max-width:95vw}
+    #ptch-viewer .scroll img {display:block;max-width:94vw;max-height:calc(92vh - 76px);width:auto;height:auto;margin:auto;cursor:zoom-in}
+    #ptch-viewer.zoom .scroll img {max-width:none;max-height:none;width:max(125vw,var(--original));cursor:zoom-out}
+    html.previewing {overflow:hidden}
+    @media(max-width:650px){
+      .ptch .figs,.ptch .pathway {grid-template-columns:minmax(0,1fr)}
+      .ptch .figs .view {min-height:0}
+      .ptch .research-figure {padding:12px}
+      .ptch .pathway figcaption {border-top:1px solid var(--line);padding-top:12px}
+      .ptch .research-title {text-wrap:balance}
+      .ptch .view:after {width:22px;height:22px;font-size:16px;right:1px;bottom:1px}
+      .ptch .jump {row-gap:8px}
+      #ptch-viewer .controls {gap:6px;padding:6px;font-size:13px}
+      #ptch-viewer button {padding:4px 7px;font-size:13px}
+    }
+    @media print {.ptch .hint,.ptch .view:after,#ptch-viewer{display:none}}
+  </style>
+</head>
+<body>
+<main class="research-page ptch">
+  <nav class="blog-back" aria-label="Back navigation">
+    <a href="../index.html#research-portfolio">← Back to Research Portfolio</a>
+  </nav>
+
+  <header class="research-header">
+    <p class="kicker">MSc Genomic Medicine · University of Manchester</p>
+    <h1 class="research-title">Investigating PTCH1 in<br>Gorlin Syndrome</h1>
+    <p class="research-subtitle">Cancer genomics · Whole-exome sequencing · Variant interpretation</p>
+    <!-- Decorative exons and aligned reads, with no patient data. -->
+    <svg class="trace" viewBox="0 0 740 94" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 75H735" stroke="#b891aa" stroke-width="2"/>
+      <rect x="30" y="67" width="75" height="16" rx="3" fill="#7c3e65"/>
+      <rect x="22" y="16" width="65" height="7" rx="3" fill="#508986"/>
+      <rect x="29" y="28" width="70" height="7" rx="3" fill="#c78463"/>
+      <rect x="36" y="40" width="75" height="7" rx="3" fill="#946786"/>
+      <rect x="27" y="52" width="80" height="7" rx="3" fill="#5882a8"/>
+      <rect x="142" y="67" width="118" height="16" rx="3" fill="#7c3e65"/>
+      <rect x="137" y="16" width="110" height="7" rx="3" fill="#c78463"/>
+      <rect x="144" y="28" width="115" height="7" rx="3" fill="#946786"/>
+      <rect x="135" y="40" width="120" height="7" rx="3" fill="#5882a8"/>
+      <rect x="142" y="52" width="109" height="7" rx="3" fill="#508986"/>
+      <rect x="290" y="67" width="56" height="16" rx="3" fill="#7c3e65"/>
+      <rect x="288" y="16" width="50" height="7" rx="3" fill="#946786"/>
+      <rect x="295" y="28" width="55" height="7" rx="3" fill="#5882a8"/>
+      <rect x="286" y="40" width="60" height="7" rx="3" fill="#508986"/>
+      <rect x="293" y="52" width="49" height="7" rx="3" fill="#c78463"/>
+      <rect x="394" y="67" width="114" height="16" rx="3" fill="#7c3e65"/>
+      <rect x="395" y="16" width="110" height="7" rx="3" fill="#5882a8"/>
+      <rect x="386" y="28" width="115" height="7" rx="3" fill="#508986"/>
+      <rect x="393" y="40" width="104" height="7" rx="3" fill="#c78463"/>
+      <rect x="400" y="52" width="109" height="7" rx="3" fill="#946786"/>
+      <rect x="548" y="67" width="68" height="16" rx="3" fill="#7c3e65"/>
+      <rect x="552" y="16" width="66" height="7" rx="3" fill="#508986"/>
+      <rect x="543" y="28" width="71" height="7" rx="3" fill="#c78463"/>
+      <rect x="550" y="40" width="60" height="7" rx="3" fill="#946786"/>
+      <rect x="541" y="52" width="65" height="7" rx="3" fill="#5882a8"/>
+      <rect x="660" y="67" width="52" height="16" rx="3" fill="#7c3e65"/>
+      <rect x="667" y="16" width="52" height="7" rx="3" fill="#c78463"/>
+      <rect x="658" y="28" width="57" height="7" rx="3" fill="#946786"/>
+      <rect x="665" y="40" width="46" height="7" rx="3" fill="#5882a8"/>
+      <rect x="656" y="52" width="51" height="7" rx="3" fill="#508986"/>
+    </svg>
+  </header>
+
+  <nav class="project-menu" aria-label="Project sections">
+    <a href="#overview">Overview</a>
+    <a href="#contribution">Contribution</a>
+    <a href="#design">Study design</a>
+    <a href="#results">Results</a>
+    <a href="#findings">Key findings</a>
+  </nav>
+
+  <article class="research-content">
+    <section id="overview">
+      <h2>Project Overview</h2>
+      <p class="question">Could a change in <em>PTCH1</em> explain the clinical features of Gorlin syndrome in each of three patients?</p>
+      <p>For my MSc in Genomic Medicine, I used whole-exome sequencing (WES) data to investigate this question. For each variant I found, I looked at previous reports, its predicted effect on the gene and how well it could explain the patient’s clinical features.</p>
+
+      <h3>Clinical features of Gorlin syndrome</h3>
+      <p>Gorlin syndrome is a rare <a href="https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/gorlin-syndrome/">hereditary cancer predisposition syndrome</a>. Its features can include multiple basal cell carcinomas, jaw cysts and small pits on the palms or soles. Some children also develop medulloblastoma, a type of brain tumour.</p>
+      <p>The following examples from my course illustrate how brain and jaw lesions can appear on clinical imaging.</p>
+      <p class="hint">Select any figure to enlarge it.</p>
+
+      <div class="figs">
+        <figure class="research-figure" id="fig-1a">
+          <a class="view" data-label="Figure 1A" href="../images/gorlin1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 1A" aria-haspopup="dialog">
+            <img width="269" height="284" alt="Sagittal brain MRI with arrows marking lesions in the posterior fossa and pineal region."
+              src="../images/gorlin1.jpg">
+          </a>
+          <figcaption>
+            <strong>Figure 1A | Brain MRI.</strong>
+            The arrows mark a mass in the posterior fossa and a lesion in the pineal region.
+            <span class="source">Image from <a href="https://doi.org/10.1136/bjo.2004.061390">Ragge et al. (2005), Fig. 2</a>, <cite>British Journal of Ophthalmology</cite>, 89, 988–991.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="research-figure" id="fig-1b">
+          <a class="view" data-label="Figure 1B" href="../images/gorlin2.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 1B" aria-haspopup="dialog">
+            <img width="326" height="168" alt="Panoramic dental radiograph with three arrows marking dark areas in the upper and lower jaws."
+              src="../images/gorlin2.png">
+          </a>
+          <figcaption>
+            <strong>Figure 1B | Panoramic dental X-ray.</strong>
+            The arrows show lesions that appear as darker areas in the upper and lower jaws.
+            <span class="source">Image from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4445852/">Jafari-Ashkavandi &amp; Kamali (2015), Fig. 1</a>, <cite>Journal of Dentistry (Shiraz)</cite>, 16, 134–137.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3>Why investigate <em>PTCH1</em>?</h3>
+      <p><em>PTCH1</em> encodes a receptor that helps regulate cell growth. In the absence of a Hedgehog signal, this receptor keeps a protein called Smoothened (SMO) inactive. Loss of <em>PTCH1</em> function can leave the pathway active and contribute to tumour development.</p>
+      <figure class="research-figure pathway" id="fig-2">
+        <a class="view" data-label="Figure 2" href="../images/gorlin3.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 2" aria-haspopup="dialog">
+            <img width="486" height="393" alt="Hedgehog signalling diagram linking PTCH1 and SMO to SUFU, GLI transcription factors and their target genes."
+              src="../images/gorlin3.jpg">
+          </a>
+        <figcaption>
+          <strong>Figure 2 | Hedgehog signalling.</strong>
+          The diagram shows how PTCH1 and SMO regulate the activity of GLI transcription factors, which control the expression of target genes.
+          <span class="source">Diagram from <a href="https://doi.org/10.1038/nrc3079">Ng &amp; Curran (2011), Fig. 1</a>, <cite>Nature Reviews Cancer</cite>, 11, 493–501.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="contribution">
+      <h2>Statement of Contribution</h2>
+      <p>I carried out this MSc project under the supervision of Dr Miriam Smith at the University of Manchester. I worked with the clinical team at the Manchester Centre for Genomic Medicine, based at Saint Mary’s Hospital.</p>
+      <p>I reviewed <em>PTCH1</em> variants in the exome data, checked previous reports in ClinVar and dbSNP and used Alamut to assess their predicted effects. I discussed the findings with the multidisciplinary team in the context of each patient’s clinical features.</p>
+    </section>
+
+    <section id="design">
+      <h2>Study Design and Analysis</h2>
+      <p>The study combined whole-exome sequencing on the Illumina HiSeq 3000 with targeted checks of <em>PTCH1</em>. The exome data allowed me to look for variants across the gene, while the targeted checks helped us examine individual regions in more detail.</p>
+      <figure class="research-figure" id="fig-3">
+        <a class="view design" data-label="Figure 3" href="../images/ptch1-study-design.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 3" aria-haspopup="dialog">
+            <img width="1769" height="2048" alt="DNA quality control, whole-exome sequencing, targeted PCR checks, variant interpretation and clinical review."
+              src="../images/ptch1-study-design.png" data-fallback="../images/ptch1-study-design(1).png">
+          </a>
+        <figcaption>
+          <strong>Figure 3 | From DNA quality control to clinical review.</strong>
+          The two branches show how WES and targeted PCR checks informed variant interpretation across the three cases.
+          <span class="source">Adapted from the study design in my MSc presentation.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>Selected Figures and Results</h2>
+      <h3>Checking the PCR products</h3>
+      <p>Two observations on the gel called for different follow-up checks. In Patient B, the highlighted lane showed two bands. Exon 23 also failed to amplify with the original primers, so the team used an alternative primer pair to sequence this exon in all three cases.</p>
+      <figure class="research-figure" id="fig-4">
+        <a class="view" data-label="Figure 4" href="../images/ptch1-gel.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 4" aria-haspopup="dialog">
+            <img width="2048" height="868" alt="Gel photographs for Patients A, B and C, with two bands circled in the lower row for Patient B."
+              src="../images/ptch1-gel.png" data-fallback="../images/ptch1-gel(1).png">
+          </a>
+        <figcaption>
+          <strong>Figure 4 | Gel electrophoresis of <em>PTCH1</em> PCR products.</strong>
+          The left panel shows Patients A and B, and the right panel shows Patient C. The yellow circle marks the band pattern investigated further in Patient B.
+        </figcaption>
+      </figure>
+
+      <h3>Investigating the exon 17 finding in Patient B</h3>
+      <p>The sequencing results supported the gel finding. I identified a deletion affecting exon 17 of <em>PTCH1</em> that had previously been reported in ClinVar. The study classified the deletion as pathogenic.</p>
+      <figure class="research-figure" id="fig-5">
+        <a class="view" data-label="Figure 5" href="../images/ptch1-exon-17.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 5" aria-haspopup="dialog">
+            <img width="2048" height="822" alt="Annotated exon 17 sequencing trace for Patient B showing overlapping peaks."
+              src="../images/ptch1-exon-17.png" data-fallback="../images/ptch1-exon-17(1).png">
+          </a>
+        <figcaption>
+          <strong>Figure 5 | Patient B’s <em>PTCH1</em> exon 17 sequencing trace.</strong>
+          The annotated trace shows the region examined alongside the gel result in Figure 4.
+        </figcaption>
+      </figure>
+
+      <h3>Interpreting nine variants in Patients A and C</h3>
+      <p>I found six variants in Patient A and three in Patient C. Six of the nine had previously been reported as benign. Of the three without previous reports in the sources I reviewed, two were assessed as likely benign. The intronic insertion near exon 1 in Patient C remained a variant of uncertain significance.</p>
+      <figure class="research-figure" id="fig-6">
+        <a class="view" data-label="Figure 6" href="../images/ptch1-variants.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Figure 6" aria-haspopup="dialog">
+            <img width="2048" height="1307" alt="Six variants in Patient A and three in Patient C. Six were benign, two likely benign and one of uncertain significance."
+              src="../images/ptch1-variants.png" data-fallback="../images/ptch1-variants(1).png">
+          </a>
+        <figcaption>
+          <strong>Figure 6 | <em>PTCH1</em> variant map for Patients A and C.</strong>
+          The shapes and colours show how the study classified each variant. The exon positions are schematic. Patient B’s deletion is shown separately in Figure 5.
+          <span class="source">Figures 4–6 use the gel photographs, sequencing trace and results table from my MSc project. Patient letters replace the original identifiers.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="finding" id="findings">
+      <h2>Key Findings</h2>
+      <p><strong>A pathogenic <em>PTCH1</em> deletion provided a genetic explanation for one of the three cases.</strong> The other two cases remained unresolved. In particular, there was too little evidence to link Patient C’s intronic insertion to the clinical features.</p>
+      <p>Limited DNA availability constrained further testing. I proposed reviewing the uncertain variant as new evidence became available and investigating <em>SUFU</em>, another gene associated with Gorlin syndrome.</p>
+    </section>
+  </article>
+
+  <footer>
+    <nav class="blog-back" aria-label="Return to portfolio">
+      <a href="../index.html#research-portfolio">← Back to Research Portfolio</a>
+    </nav>
+  </footer>
+</main>
+<dialog id="ptch-viewer" aria-labelledby="ptch-label">
+  <div class="controls">
+    <strong id="ptch-label">Figure</strong>
+    <button type="button" id="ptch-zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="ptch-close" autofocus>Close ×</button>
+  </div>
+  <div class="scroll"><img id="ptch-large" alt=""></div>
+</dialog>
+<script>
+(() => {
+  // Some downloads include a (1) suffix. Only try that name if the original is missing.
+  document.querySelectorAll('.ptch img[data-fallback]').forEach(image => {
+    const loadAlternate = () => {
+      const altPath = image.dataset.fallback;
+      if (!altPath) return;
+      image.removeAttribute('data-fallback');
+      image.closest('a').setAttribute('href', altPath);
+      image.src = altPath;
+    };
+    if (image.complete && !image.naturalWidth) loadAlternate();
+    else image.addEventListener('error', loadAlternate, { once: true });
+  });
+  const viewer = document.getElementById('ptch-viewer');
+  if (!viewer || !viewer.showModal) return;
+  const large = document.getElementById('ptch-large');
+  const label = document.getElementById('ptch-label');
+  const zoom = document.getElementById('ptch-zoom');
+  const pane = viewer.querySelector('.scroll');
+  const setZoom = active => {
+    viewer.classList.toggle('zoom', active);
+    zoom.textContent = active ? 'Fit image' : 'Zoom in';
+    zoom.setAttribute('aria-pressed', String(active));
+    pane.scrollLeft = 0;
+    pane.scrollTop = 0;
+  };
+  document.querySelectorAll('.ptch .view').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = link.querySelector('img');
+      large.src = image.currentSrc || image.src;
+      large.alt = image.alt;
+      viewer.style.setProperty('--original', image.getAttribute('width') + 'px');
+      label.textContent = link.dataset.label;
+      setZoom(false);
+      viewer.showModal();
+      document.documentElement.classList.add('previewing');
+    });
+  });
+  const toggle = () => setZoom(!viewer.classList.contains('zoom'));
+  zoom.addEventListener('click', toggle);
+  large.addEventListener('click', toggle);
+  document.getElementById('ptch-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    document.documentElement.classList.remove('previewing');
+    large.removeAttribute('src');
+  });
+})();
+</script>
+</body>
+</html>

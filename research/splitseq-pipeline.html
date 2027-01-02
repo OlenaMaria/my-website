@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Isoform-Aware Long-Read SPLiT-seq Pipeline | Olena-Maria Balta</title>
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+  >
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <main class="research-page">
+
+    <!-- Navigation back to the research portfolio -->
+
+    <nav class="blog-back" aria-label="Back navigation">
+      <a href="../index.html#research-portfolio">
+        ← Back to Research Portfolio
+      </a>
+    </nav>
+
+    <!-- Project heading -->
+
+    <header class="research-header">
+
+      <h1 class="research-title">
+        Developing an Isoform-Aware Long-Read SPLiT-seq Pipeline
+      </h1>
+
+      <p class="research-subtitle">
+        Single-Cell Transcriptomics · Long-Read Sequencing ·
+        Method Development · Bioinformatics
+      </p>
+
+    </header>
+
+    <nav class="project-menu" aria-label="Project sections">
+      <a href="#overview">Overview</a>
+      <a href="#contribution">Contribution</a>
+      <a href="#design">Design</a>
+      <a href="#pipeline">Pipelines</a>
+      <a href="#statistics">Statistical analysis</a>
+      <a href="#results">Results</a>
+    </nav>
+
+    <!-- Project content -->
+
+    <article class="research-content">
+
+<!-- Project Overview -->
+
+<h4 id="overview">Project Overview</h4>
+
+<p>
+  Two cells can express the same gene while producing different
+  versions of its RNA. These transcript isoforms can differ in
+  structure, regulation and biological function, adding a layer
+  of complexity that is often overlooked in gene-level
+  single-cell analyses.
+</p>
+
+<p>
+  During my PhD, I wanted to investigate this complexity at
+  single-cell resolution. However, conventional short-read
+  single-cell sequencing approaches provide limited information
+  about the full-length structure of individual transcripts.
+</p>
+
+<p>
+  I therefore set out to develop an isoform-aware long-read
+  single-cell sequencing approach by combining SPLiT-seq
+  (Split-Pool Ligation-based Transcriptome sequencing) with
+  Oxford Nanopore sequencing technology.
+</p>
+
+<p>
+  The central challenge was to recover two essential pieces
+  of information from individual sequencing reads: the identity
+  of the transcript and the identity of the cell from which
+  it originated.
+</p>
+
+<p>
+  Addressing this required the development of an experimental
+  protocol alongside a computational pipeline capable of
+  processing long-read single-cell sequencing data and
+  supporting downstream isoform-level analysis.
+</p>
+
+
+<!-- Statement of Contribution -->
+
+<h4 id="contribution">Statement of Contribution</h4>
+
+<p>
+  I developed the Python-based bioinformatics pipeline as part of my doctoral
+  research at the Oxford Interdisciplinary Biosciences DTP.
+</p>
+
+<p>
+  My contribution spanned the entire workflow, from experimental
+  design guidance and protocol optimisation to computational method development, data
+  processing and downstream statistical analysis.
+</p>
+
+<p>
+  I designed and implemented the computational workflow,
+  incorporating read processing, barcode identification and
+  correction, cellular assignment and isoform identification.
+</p>
+
+<p>
+  I subsequently benchmarked the pipeline across two independent
+  datasets, identifying more than 5,000 transcript isoforms
+  in each.
+</p>
+
+
+<p>
+  <em>
+    <strong>Note:</strong> This project forms part of my
+    ongoing doctoral research and is currently unpublished.
+    Selected figures and methodological overviews are
+    presented to illustrate my contributions to experimental
+    design, computational method development and data
+    analysis. Certain implementation details, source code
+    and research findings have been intentionally omitted
+    pending publication.
+  </em>
+</p>
+
+<!-- ========================================
+     Experimental Design
+     ======================================== -->
+     
+<h4 id="design">Experimental Design</h4>
+
+<p>
+  I developed and evaluated my isoform-aware long-read
+  single-cell pipeline using two independently generated
+  SPLiT-seq libraries (L79 and L78), representing different
+  biological conditions and levels of experimental complexity.
+</p>
+
+<p>
+  Both experimental designs incorporated parallel Illumina
+  short-read and Oxford Nanopore long-read sequencing
+  strategies, providing complementary perspectives on
+  cellular gene expression and transcript diversity.
+</p>
+
+<p>
+  This approach enabled me to investigate the feasibility
+  of extending conventional SPLiT-seq to long-read sequencing
+  while retaining cellular identity and transcript-level
+  information.
+</p>
+
+
+<!-- ========================================
+     Experiment 1 – Library L79
+     ======================================== -->
+
+<h4>Experiment 1 – Wild-type single-cell transcriptomics (L79)</h4>
+
+<p>
+  Library L79 was generated from six wild-type
+  <em>Schmidtea mediterranea</em> individuals and provided
+  a dataset for the development and initial evaluation
+  of the long-read single-cell workflow.
+</p>
+
+<p>
+  This dataset allowed me to investigate cellular barcode
+  recovery, transcript identification and isoform diversity
+  across naturally occurring cell populations in the
+  absence of RNAi-mediated perturbations.
+</p>
+
+<!-- Figure 1 – Experimental design L79 -->
+
+<figure class="research-figure">
+
+  <a href="../images/splitseq-experiment-1.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img
+      src="../images/splitseq-experiment-1.png"
+      alt="Experimental design of wild-type SPLiT-seq
+      library L79, illustrating combinatorial barcoding,
+      cell sorting and parallel Illumina and Oxford
+      Nanopore sequencing workflows."
+      loading="lazy"
+      style="width: 100%; height: auto; display: block;"
+    >
+
+  </a>
+
+  <figcaption>
+
+    <strong>
+      Figure 1 | Wild-type SPLiT-seq experimental
+      design (L79).
+    </strong>
+
+    Overview of the experimental workflow using six
+    wild-type <em>Schmidtea mediterranea</em> individuals,
+    illustrating ACME dissociation, combinatorial cellular
+    barcoding, fluorescence-activated cell sorting (FACS)
+    and parallel preparation of Illumina short-read and
+    Oxford Nanopore long-read sequencing libraries.
+
+    <br>
+
+    <em>Click the figure to enlarge.</em>
+
+  </figcaption>
+
+</figure>
+
+
+<!-- ========================================
+     Experiment 2 – Library L78
+     ======================================== -->
+
+<h4>
+  Experiment 2 – Single-cell transcriptomics following
+  RNAi perturbation (L78)
+</h4>
+
+<p>
+  Library L78 originated from the experimental study
+  investigating the role of <em>cdh1</em> in cell cycle
+  regulation, stem cell specialisation and differentiation
+  in <em>Schmidtea mediterranea</em>.
+</p>
+
+<p>
+  The experiment comprised three experimental conditions,
+  each represented by two biological replicates.
+</p>
+
+<ul>
+
+  <li>
+    <strong><em>gfp</em>(RNAi)</strong> – Control condition
+  </li>
+
+  <li>
+    <strong><em>h2b</em>(RNAi)</strong> – RNAi-mediated
+    knockdown of histone H2B
+  </li>
+
+  <li>
+    <strong><em>cdh1</em>(RNAi)</strong> – RNAi-mediated
+    knockdown of <em>cdh1</em>
+  </li>
+
+</ul>
+
+<p>
+  For this project, I analysed the Oxford Nanopore
+  sequencing data generated from library L78 independently,
+  without integration with the additional FACS-sorted
+  library L47 used in the short-read analysis.
+</p>
+
+<p>
+  The inclusion of multiple experimental conditions and
+  biological replicates introduced additional complexity,
+  allowing me to evaluate the performance of the pipeline
+  across a more heterogeneous biological dataset.
+</p>
+
+<p>
+  This experiment also provided an opportunity to
+  investigate transcript-level variation across experimental
+  conditions and cell populations, complementing conventional
+  gene-level single-cell expression analyses.
+</p>
+
+
+<!-- Figure 2 – Experimental design L78 -->
+
+<figure class="research-figure">
+
+  <a href="../images/splitseq-experiment-2.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img
+      src="../images/splitseq-experiment-2.png"
+      alt="Experimental design of SPLiT-seq library L78,
+      illustrating gfp, h2b and cdh1 RNAi conditions,
+      two biological replicates per condition, combinatorial
+      barcoding and parallel Illumina and Oxford Nanopore
+      sequencing workflows."
+      loading="lazy"
+      style="width: 100%; height: auto; display: block;"
+    >
+
+  </a>
+
+  <figcaption>
+
+    <strong>
+      Figure 2 | SPLiT-seq experimental design following
+      RNAi perturbation (L78).
+    </strong>
+
+    Overview of the experimental workflow incorporating
+    three RNAi conditions (<em>gfp</em>, <em>h2b</em>
+    and <em>cdh1</em>), each represented by two biological
+    replicates. The workflow illustrates ACME dissociation,
+    combinatorial cellular barcoding, FACS-based selection
+    of cells with 2C–4C DNA content and parallel preparation
+    of Illumina and Oxford Nanopore sequencing libraries.
+
+    <br>
+
+    <em>Click the figure to enlarge.</em>
+
+  </figcaption>
+
+</figure>
+
+
+<!-- Related Research Project -->
+
+<p>
+  <em>
+    <strong>Related project:</strong>
+    The complementary Illumina-based single-cell analysis,
+    integrating libraries L78 and L47, is presented in my
+    <a href="cdh1.html">
+      Cdh1 – Single-Cell Transcriptomics Illumina Analysis
+    </a>
+    project.
+  </em>
+</p>
+
+<!-- ========================================
+     Computational Workflows
+     ======================================== -->
+
+<h4 id="pipeline">Pipeline Arhitecture</h4>
+
+<p>
+  The generation of short-read and long-read sequencing
+  data from parallel SPLiT-seq experiments presented an
+  opportunity to investigate how different sequencing
+  technologies influence the recovery and interpretation
+  of single-cell transcriptomic information.
+</p>
+
+<p>
+  Although both approaches share the same underlying
+  combinatorial barcoding strategy, their sequencing
+  characteristics and data structures require distinct
+  computational approaches.
+</p>
+
+<p>
+  My work involved developing an Oxford Nanopore-specific
+  computational pipeline alongside the analysis of
+  conventional Illumina SPLiT-seq data, providing a
+  framework for subsequent comparison and benchmarking.
+</p>
+
+
+<!-- ========================================
+     Oxford Nanopore Analysis Pipeline
+     ======================================== -->
+
+<h4>Oxford Nanopore SPLiT-seq Analysis Pipeline</h4>
+
+<p>
+  I developed a Python-based computational workflow
+  specifically designed to accommodate the characteristics
+  of Oxford Nanopore long-read SPLiT-seq data.
+</p>
+
+<p>
+  A central consideration during pipeline development was
+  the preservation of the relationship between cellular
+  identity, individual RNA molecules and their corresponding
+  transcript sequences throughout the analysis.
+</p>
+
+<p>
+  I organised the workflow into seven principal stages,
+  incorporating quality assessment throughout the analysis
+  and enabling the evaluation of intermediate and final
+  outputs.
+</p>
+
+
+<!-- Figure 3 – Oxford Nanopore Pipeline -->
+
+<figure class="research-figure">
+
+  <a href="../images/splitseq-ont-pipeline.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img
+      src="../images/splitseq-ont-pipeline.png"
+      alt="Overview of the seven-stage Oxford Nanopore
+      long-read SPLiT-seq computational analysis pipeline."
+      loading="lazy"
+      style="width: 100%; height: auto; display: block;"
+    >
+
+  </a>
+
+  <figcaption>
+
+    <strong>
+      Figure 3 | Oxford Nanopore long-read SPLiT-seq
+      computational workflow.
+    </strong>
+
+    Overview of the computational architecture developed
+    for processing long-read single-cell transcriptomic
+    data, illustrating the relationship between cellular
+    barcode information, transcript sequence information,
+    gene expression quantification and data quality
+    assessment.
+
+    <br>
+
+    <em>Click the figure to enlarge.</em>
+
+  </figcaption>
+
+</figure>
+
+
+<!-- ========================================
+     Illumina Analysis Pipeline
+     ======================================== -->
+
+<h4>Illumina SPLiT-seq Analysis Pipeline</h4>
+
+<p>
+  In parallel, I processed Illumina short-read SPLiT-seq
+  data using a complementary computational workflow
+  incorporating established bioinformatics tools and
+  single-cell analysis software.
+</p>
+
+<p>
+  Working directly with the individual components of
+  the Illumina workflow allowed me to develop a detailed
+  understanding of the computational requirements of
+  conventional SPLiT-seq and identify which aspects
+  required adaptation for long-read sequencing.
+</p>
+
+<p>
+  The resulting short-read expression datasets provided
+  a basis for evaluating the performance of the
+  Oxford Nanopore workflow at the gene-expression level.
+</p>
+
+
+<!-- Figure 4 – Illumina Pipeline -->
+
+<figure class="research-figure">
+
+  <a href="../images/splitseq-illumina-pipeline.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img
+      src="../images/splitseq-illumina-pipeline.png"
+      alt="Overview of the Illumina short-read SPLiT-seq
+      computational analysis workflow and data evaluation."
+      loading="lazy"
+      style="width: 100%; height: auto; display: block;"
+    >
+
+  </a>
+
+  <figcaption>
+
+    <strong>
+      Figure 4 | Illumina short-read SPLiT-seq
+      computational workflow.
+    </strong>
+
+    Overview of the computational framework used for
+    conventional short-read single-cell transcriptomic
+    analysis, incorporating established bioinformatics
+    tools, gene expression quantification and downstream
+    data quality evaluation.
+
+    <br>
+
+    <em>Click the figure to enlarge.</em>
+
+  </figcaption>
+
+</figure>
+
+<!-- ========================================
+     Statistical Analysis Workflow
+     ======================================== -->
+
+<h4 id="statistics">Statistical Analysis Workflow</h4>
+
+<p>
+  Following gene expression matrix generation, I developed
+  a structured statistical analysis workflow organised into
+  six complementary Jupyter notebooks, covering the complete
+  analytical process from matrix preprocessing to final
+  cell-type annotation.
+</p>
+
+<p>
+  The workflow was developed in Python using Scanpy and
+  associated scientific computing libraries. Each notebook
+  addressed a distinct analytical objective, generating
+  intermediate outputs that could be independently inspected,
+  evaluated and reused throughout the analysis.
+</p>
+
+<p>
+  I performed dimensionality reduction, neighbourhood graph
+  construction, UMAP visualisation and Leiden clustering
+  across multiple resolutions, followed by marker gene
+  identification and reference-based annotation.
+</p>
+
+<p>
+  Reference annotations provided an initial framework for
+  identifying cellular populations. I subsequently evaluated
+  each cluster individually through statistical analysis,
+  marker gene expression profiles and comparison with
+  established biological references before assigning
+  final cell-type identities.
+</p>
+
+<p>
+  Particular attention was given to clustering resolution
+  selection, ensuring that biologically meaningful cellular
+  populations could be distinguished while minimising
+  unnecessary fragmentation of transcriptionally similar
+  populations.
+</p>
+
+
+<!-- Figure 5 – Statistical Analysis Workflow -->
+
+<figure class="research-figure">
+
+  <a href="../images/splitseq-statistical-workflow.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img
+      src="../images/splitseq-statistical-workflow.png"
+      alt="Six-stage single-cell statistical analysis
+      workflow for L79_3, covering matrix preprocessing,
+      clustering, reference annotation, resolution selection,
+      marker analysis and final cell-type annotation."
+      loading="lazy"
+      style="width: 100%; height: auto; display: block;"
+    >
+
+  </a>
+
+  <figcaption>
+
+    <strong>
+      Figure 5 | Single-cell statistical analysis
+      workflow (L79_3).
+    </strong>
+
+    Overview of the six Jupyter notebooks developed
+    for downstream single-cell transcriptomic analysis,
+    illustrating matrix preprocessing, multi-resolution
+    clustering, marker gene identification, reference-based
+    annotation, clustering resolution evaluation, manual
+    cluster curation and final cell-type assignment.
+
+    <br>
+
+    <em>Click the figure to enlarge.</em>
+
+  </figcaption>
+
+</figure>
+
+<!-- ======================================================
+     SELECTED FIGURES AND RESULTS
+======================================================= -->
+
+<section class="splitseq-results">
+
+  <h4 id="results">Selected Figures and Results</h4>
+
+  <p>
+    To evaluate the performance and applications of the
+    long-read SPLiT-seq pipeline, I analysed two independently
+    generated single-cell transcriptomic libraries from
+    <em>Schmidtea mediterranea</em>.
+  </p>
+
+  <p>
+    I compared single-cell clustering across sequencing
+    technologies and investigated transcript detection,
+    isoform diversity and the recovery of transcript-level
+    information across different cell populations and
+    experimental conditions.
+  </p>
+
+  <p>
+    <em>
+      <strong>Note:</strong> This research is currently
+      unpublished. Only selected figures and results from
+      my analysis are presented here.
+    </em>
+  </p>
+
+
+  <!-- ==================================================
+       CROSS-PLATFORM CLUSTERING
+  =================================================== -->
+
+  <h5 class="splitseq-result-heading">
+    Single-cell clustering across sequencing technologies
+  </h5>
+
+  <p>
+    One of the first questions I wanted to address was
+    whether long-read sequencing could recover distinct
+    transcriptional populations at single-cell resolution
+    while retaining the additional transcript information
+    provided by longer reads.
+  </p>
+
+  <p>
+    To investigate this, I independently processed the
+    Oxford Nanopore Technologies (ONT) and Illumina
+    datasets and performed dimensionality reduction,
+    neighbourhood graph construction and Leiden
+    clustering using Scanpy.
+  </p>
+
+  <p>
+    I evaluated multiple clustering resolutions and
+    examined the resulting populations through marker
+    gene analysis and individual cluster assessment.
+    The following UMAPs show the results obtained at
+    a shared Leiden resolution of 3.
+  </p>
+
+
+  <!-- Figure 6 – L79 clustering comparison -->
+
+  <figure class="research-figure">
+
+    <div class="splitseq-panels">
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          A · Oxford Nanopore
+        </span>
+
+        <a
+          href="../images/splitseq-l79-ont-leiden-3.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l79-ont-leiden-3.png"
+            alt="UMAP of L79 Oxford Nanopore single-cell data
+                 following Leiden clustering at resolution 3."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          B · Illumina
+        </span>
+
+        <a
+          href="../images/splitseq-l79-illumina-leiden-3.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l79-illumina-leiden-3.png"
+            alt="UMAP of L79 Illumina single-cell data
+                 following Leiden clustering at resolution 3."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+    </div>
+
+    <figcaption>
+
+      <strong>
+        Figure 6 | Single-cell clustering of the
+        wild-type library L79.
+      </strong>
+
+      UMAP visualisation of single-cell transcriptomes
+      generated using (A) Oxford Nanopore and (B) Illumina
+      sequencing. Both datasets were independently
+      clustered using the Leiden algorithm at resolution 3.
+      Each point represents an individual cell, with
+      colours indicating cluster membership within each
+      dataset.
+
+      <br><br>
+
+      <em>
+        Source: My own analysis of unpublished PhD research.
+      </em>
+
+      <br>
+
+      <em>Click either panel to enlarge.</em>
+
+    </figcaption>
+
+  </figure>
+
+
+  <!-- Figure 7 – L78 clustering comparison -->
+
+  <p>
+    I subsequently applied the same analytical approach
+    to library L78, which included cells collected from
+    <em>gfp</em> control, <em>h2b</em>(RNAi) and
+    <em>cdh1</em>(RNAi) experimental conditions.
+  </p>
+
+  <p>
+    At Leiden resolution 3, I identified 54 clusters
+    in the Oxford Nanopore dataset and 56 clusters in
+    the Illumina dataset. This provided an opportunity
+    to investigate the recovery of transcriptionally
+    distinct populations across both sequencing
+    technologies in a more complex experimental design.
+  </p>
+
+  <figure class="research-figure">
+
+    <div class="splitseq-panels">
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          A · Oxford Nanopore
+        </span>
+
+        <a
+          href="../images/splitseq-l78-ont-leiden-3.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l78-ont-leiden-3.png"
+            alt="UMAP showing 54 Leiden clusters in the
+                 L78 Oxford Nanopore dataset."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          B · Illumina
+        </span>
+
+        <a
+          href="../images/splitseq-l78-illumina-leiden-3.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l78-illumina-leiden-3.png"
+            alt="UMAP showing 56 Leiden clusters in the
+                 L78 Illumina dataset."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+    </div>
+
+    <figcaption>
+
+      <strong>
+        Figure 7 | Single-cell clustering of the
+        RNAi experimental library L78.
+      </strong>
+
+      UMAP visualisation of independently processed
+      (A) Oxford Nanopore and (B) Illumina datasets
+      following Leiden clustering at resolution 3.
+      Cluster identifiers and colours are specific
+      to each dataset.
+
+      <br><br>
+
+      <em>
+        Source: My own analysis of unpublished PhD research.
+      </em>
+
+      <br>
+
+      <em>Click either panel to enlarge.</em>
+
+    </figcaption>
+
+  </figure>
+
+  <p>
+    As the datasets were clustered independently,
+    I evaluated cell population identity using marker
+    gene expression and reference annotations.
+    Similar cluster numbers alone are insufficient
+    to establish biological correspondence between
+    sequencing technologies.
+  </p>
+
+
+  <!-- ==================================================
+       TRANSCRIPT DETECTION AND ISOFORM DIVERSITY
+  =================================================== -->
+
+  <h5 class="splitseq-result-heading">
+    Transcript detection and isoform diversity
+  </h5>
+
+  <p>
+    A central objective of this project was to extend
+    conventional gene-level single-cell analysis to
+    individual transcript isoforms.
+  </p>
+
+  <p>
+    I investigated how many transcripts could be detected
+    within each long-read dataset and quantified the
+    proportion of expressed genes represented by
+    multiple transcript isoforms.
+  </p>
+
+  <p>
+    In library L79, I detected
+    <strong>27,746 transcripts</strong>, representing
+    93.0% of the transcripts assessed. Of the 24,046
+    expressed genes, 2,621 (10.9%) were associated
+    with multiple detected isoforms.
+  </p>
+
+  <p>
+    In library L78, I detected
+    <strong>41,607 transcripts</strong>, representing
+    97.3% of the transcripts assessed. Of the 32,529
+    expressed genes, 5,300 (16.3%) were associated
+    with multiple detected isoforms.
+  </p>
+
+
+  <!-- Figure 8 – Transcript and isoform detection -->
+
+  <figure class="research-figure">
+
+    <div class="splitseq-stacked">
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          A · Wild-type library
+        </span>
+
+        <a
+          href="../images/splitseq-l79-donut.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l79-donut.png"
+            alt="L79 transcript detection of 93.0% and
+                 multiple isoforms detected for 10.9%
+                 of expressed genes."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          B · RNAi experimental library
+        </span>
+
+        <a
+          href="../images/splitseq-l78-donut.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l78-donut.png"
+            alt="L78 transcript detection of 97.3% and
+                 multiple isoforms detected for 16.3%
+                 of expressed genes."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+    </div>
+
+    <figcaption>
+
+      <strong>
+        Figure 8 | Transcript detection and isoform
+        diversity across two independent long-read
+        SPLiT-seq libraries.
+      </strong>
+
+      Proportion of detected and undetected transcripts
+      (left) and distribution of expressed genes according
+      to the number of detected isoforms (right) in
+      (A) L79 and (B) L78. Central values indicate the
+      total number of transcripts assessed and expressed
+      genes, respectively.
+
+      <br><br>
+
+      <em>
+        Source: My own analysis of unpublished PhD research.
+      </em>
+
+      <br>
+
+      <em>Click either panel to enlarge.</em>
+
+    </figcaption>
+
+  </figure>
+
+  <p>
+    These results demonstrate the ability of the
+    long-read SPLiT-seq pipeline to recover multiple
+    transcript isoforms from thousands of genes across
+    two independently generated single-cell libraries.
+  </p>
+
+
+  <!-- ==================================================
+       TRANSCRIPT DETECTION ACROSS CELL TYPES
+  =================================================== -->
+
+  <h5 class="splitseq-result-heading">
+    Transcript detection across cell populations
+  </h5>
+
+  <p>
+    Having established transcript-level detection
+    across both libraries, I investigated how transcript
+    recovery varied across the different cell populations
+    identified through single-cell clustering and
+    annotation.
+  </p>
+
+  <p>
+    I grouped cells according to their broad cell-type
+    annotations and quantified the number of distinct
+    transcripts detected within each population.
+  </p>
+
+  <p>
+    Neurons exhibited the highest number of detected
+    transcripts in both libraries. Neoblasts, epidermal,
+    muscle and parenchymal cells were also among the
+    populations with the greatest transcript recovery.
+  </p>
+
+
+  <!-- Figure 9 – Transcript detection by cell type -->
+
+  <figure class="research-figure">
+
+    <div class="splitseq-stacked">
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          A · Library L79
+        </span>
+
+        <a
+          href="../images/splitseq-l79-transcript-detection.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l79-transcript-detection.png"
+            alt="Number of distinct transcripts detected
+                 across broad cell types in library L79,
+                 with neurons showing the highest count."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+      <div class="splitseq-panel">
+
+        <span class="splitseq-panel-label">
+          B · Library L78
+        </span>
+
+        <a
+          href="../images/splitseq-l78-transcript-detection.png"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../images/splitseq-l78-transcript-detection.png"
+            alt="Number of distinct transcripts detected
+                 across broad cell types in library L78,
+                 with neurons and neoblasts showing the
+                 highest counts."
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+    </div>
+
+    <figcaption>
+
+      <strong>
+        Figure 9 | Transcript detection across broad
+        cell-type populations.
+      </strong>
+
+      Number of distinct transcripts detected across
+      cells belonging to each broad cell-type category
+      in (A) L79 and (B) L78. Cell populations are
+      ordered by decreasing transcript count within
+      each library.
+
+      <br><br>
+
+      <em>
+        Source: My own analysis of unpublished PhD research.
+      </em>
+
+      <br>
+
+      <em>Click either panel to enlarge.</em>
+
+    </figcaption>
+
+  </figure>
+
+  <p>
+    These counts represent the combined transcript
+    repertoire detected across each cell population.
+    Differences in cell abundance and sequencing depth
+    may influence transcript recovery and should be
+    considered when interpreting comparisons between
+    populations.
+  </p>
+
+
+  <!-- ==================================================
+       ISOFORM DIVERSITY ACROSS CONDITIONS
+  =================================================== -->
+
+  <h5 class="splitseq-result-heading">
+    Isoform diversity across experimental conditions
+  </h5>
+
+  <p>
+    The experimental design of library L78 provided
+    an opportunity to investigate transcript isoform
+    detection across different RNAi conditions.
+  </p>
+
+  <p>
+    I analysed a total of <strong>22,168 cells</strong>
+    across three experimental conditions and quantified
+    the number of genes for which multiple transcript
+    isoforms were detected within each condition.
+  </p>
+
+  <p>
+    Multiple isoforms were detected for 3,937 genes
+    in the <em>gfp</em> control, 4,099 genes in
+    <em>h2b</em>(RNAi) and 3,884 genes in
+    <em>cdh1</em>(RNAi).
+  </p>
+
+
+  <!-- Figure 10 – Isoform detection by condition -->
+
+  <figure class="research-figure">
+
+    <div
+      class="splitseq-panel"
+      style="max-width: 560px; margin: 0 auto;"
+    >
+
+      <a
+        href="../images/splitseq-l78-transcript-detection-condition.png"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="../images/splitseq-l78-transcript-detection-condition.png"
+          alt="Genes with multiple detected isoforms in
+               L78. GFP control 3,937 genes, H2B RNAi
+               4,099 genes and Cdh1 RNAi 3,884 genes."
+          loading="lazy"
+        >
+      </a>
+
+    </div>
+
+    <figcaption>
+
+      <strong>
+        Figure 10 | Genes with multiple detected
+        transcript isoforms across experimental
+        conditions.
+      </strong>
+
+      Number of genes represented by multiple detected
+      isoforms in the <em>gfp</em> control
+      (6,913 cells), <em>h2b</em>(RNAi)
+      (7,740 cells) and <em>cdh1</em>(RNAi)
+      (7,515 cells) populations of library L78.
+
+      <br><br>
+
+      <em>
+        Source: My own analysis of unpublished PhD research.
+      </em>
+
+      <br>
+
+      <em>Click the figure to enlarge.</em>
+
+    </figcaption>
+
+  </figure>
+
+  <p>
+    The recovery of multiple isoforms across all three
+    experimental conditions provides a foundation for
+    investigating transcript-level changes associated
+    with experimental perturbations. The counts shown
+    here are descriptive and do not establish
+    differential isoform usage between conditions.
+  </p>
+
+
+<!-- ==================================================
+     SPLICED-LEADER DETECTION
+=================================================== -->
+
+<h5 class="splitseq-result-heading">
+  Spliced-leader detection across cell populations
+</h5>
+
+<p>
+  Beyond transcript isoform identification, I explored
+  whether long-read single-cell sequencing could capture
+  additional information about RNA processing events,
+  including spliced-leader trans-splicing.
+</p>
+
+<p>
+  I investigated the presence of three spliced-leader
+  sequences (SL1, SL2 and SL3) within the Oxford Nanopore
+  datasets and examined their distribution across
+  different cell populations.
+</p>
+
+<p>
+  I identified <strong>520 candidate trans-spliced
+  reads in L79</strong> and
+  <strong>3,037 in L78</strong>, with SL1 representing
+  the predominant spliced leader in both libraries.
+</p>
+
+<p>
+  Candidate reads containing SL2 and SL3 were also
+  recovered across multiple cell populations.
+  Interestingly, SL3-containing reads were detected
+  in both muscle cells and neoblasts across the two
+  independently generated libraries.
+</p>
+
+
+<!-- Figure 11 – Spliced-leader detection -->
+
+<figure class="research-figure">
+
+  <div class="splitseq-stacked">
+
+    <div class="splitseq-panel">
+
+      <span class="splitseq-panel-label">
+        A · Library L79
+      </span>
+
+      <a
+        href="../images/splitseq-l79-sl-detection.png"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="../images/splitseq-l79-sl-detection.png"
+          alt="Distribution of 520 candidate trans-spliced
+               reads containing SL1, SL2 or SL3 across
+               broad cell populations in library L79."
+          loading="lazy"
+        >
+      </a>
+
+    </div>
+
+    <div class="splitseq-panel">
+
+      <span class="splitseq-panel-label">
+        B · Library L78
+      </span>
+
+      <a
+        href="../images/splitseq-l78-sl-detection.png"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="../images/splitseq-l78-sl-detection.png"
+          alt="Distribution of 3,037 candidate trans-spliced
+               reads containing SL1, SL2 or SL3 across
+               broad cell populations in library L78."
+          loading="lazy"
+        >
+      </a>
+
+    </div>
+
+  </div>
+
+  <figcaption>
+
+    <strong>
+      Figure 11 | Spliced-leader detection across
+      broad cell populations.
+    </strong>
+
+    Distribution of candidate trans-spliced reads
+    containing SL1, SL2 and SL3 across broad cell
+    populations in (A) L79 and (B) L78.
+    Stacked bars represent the contribution of each
+    spliced-leader sequence, with numerical labels
+    indicating the total number of candidate reads
+    recovered per cell population.
+
+    <br><br>
+
+    <em>
+      Source: My own analysis of unpublished PhD research.
+    </em>
+
+    <br>
+
+    <em>Click either panel to enlarge.</em>
+
+  </figcaption>
+
+</figure>
+
+<p>
+  These observations highlight the potential of
+  long-read SPLiT-seq to investigate RNA processing
+  events at single-cell resolution. Differences in
+  sequencing depth and cell abundance should be
+  considered when interpreting the absolute read
+  counts across populations and libraries.
+</p>
+
+</section>
+
+      <!-- Code -->
+
+    </article>
+
+    <!-- Bottom navigation -->
+
+    <nav class="blog-back" aria-label="Back to portfolio">
+      <a href="../index.html#research-portfolio">
+        ← Back to Research Portfolio
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+
+</html>
